@@ -2,16 +2,24 @@
 `ssh username@isambard.gw4.ac.uk`
 
 ## Connect to a login node
-`ssh login-01`
+```bash
+ssh login-01
+```
 
 ## Connect to an xcil node
-`ssh xcil00`
+```bash
+ssh xcil00
+```
 
 ## Start an interactive job:
-`qsub -I -q arm-dev  -l select=1:ncpus=64 -l Walltime=03:00:00`
+```bash
+qsub -I -q arm-dev  -l select=1:ncpus=64 -l Walltime=03:00:00
+```
 
 ## Check out the system specs [Optional]
-`lscpu`
+```bash
+lscpu
+```
 ```
 Architecture:        aarch64
 Byte Order:          Little Endian
