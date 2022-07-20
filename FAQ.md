@@ -514,7 +514,7 @@ configuration['compiler'] = 'mycompiler'
 
 ## Is the jitted code IEEE compliant?
 
-By default, Devito compiles the generated code using flags that maximize the runtime performance. Some of these flags, such as GCC's `-ffast-math`, break IEEE compliance by, for example, reordering operations based on associativity. This may alter the numerical output, including even making some codes produce incorrect results. If you think your code is affected by `-ffast-math` or similar flags that break IEEE compliance, you can disable them by setting the environment variable `DEVITO_SAFE_MATH=0`. You can achieve the same effect in Python by setting `configuration['safe-math'] = 1`.
+By default, Devito compiles the generated code using flags that maximize the runtime performance. Some of these flags, such as GCC's `-ffast-math`, break IEEE compliance by, for example, reordering operations based on associativity. This may alter the numerical output, including even making some codes produce incorrect results. If you think your code is affected by `-ffast-math` or similar flags that break IEEE compliance, you can disable them by setting the environment variable `DEVITO_SAFE_MATH=1`. You can achieve the same effect in Python by setting `configuration['safe-math'] = 1`.
 
 <This FAQ was co-authored by @FabioLuporini and @ofmla>
 
