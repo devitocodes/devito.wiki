@@ -20,6 +20,7 @@
 - [As time increases in the finite difference evolution, are wavefield arrays "swapped" as you might see in c/c++ code](#as-time-increases-in-the-finite-difference-evolution-are-wavefield-arrays-swapped-as-you-might-see-in-cc-code)
 - [What units are typically used in Devito examples](#what-units-are-typically-used-in-devito-examples)
 - [How can I change the compilation flags (for example, I want to change the optimization level from -O3 to -O0)](#how-can-i-change-the-compilation-flags-for-example-i-want-to-change-the-optimization-level-from--o3-to--o0)
+- [Is the jitted code IEEE-compliant](#is-the-jitted-code-ieee-compliant)
 - [Can I control the MPI domain decomposition](#can-i-control-the-mpi-domain-decomposition)
 - [How should I use MPI on multi-socket machines](#how-should-I-use-MPI-on-multi-socket-machines)
 - [How do I make sure my code is "MPI safe"](#how-do-i-make-sure-my-code-is-MPI-safe)
@@ -510,6 +511,14 @@ configuration['compiler'] = 'mycompiler'
 
 [top](#Frequently-Asked-Questions)
 
+
+## Is the jitted code IEEE compliant?
+
+By default, Devito compiles the generated code using flags that maximize the runtime performance. Some of these flags, such as GCC's `-ffast-math`, break IEEE compliance by, for example, reordering operations based on associativity. This may alter the numerical output, including even making some codes produce incorrect results. If you think your code is affected by `-ffast-math` or similar flags that break IEEE compliance, you can disable them by setting the environment variable `DEVITO_SAFE_MATH=1`. You can achieve the same effect in Python by setting `configuration['safe-math'] = 1`.
+
+<This FAQ was co-authored by @FabioLuporini and @ofmla>
+
+[top](#Frequently-Asked-Questions)
 
 ## Can I control the MPI domain decomposition
 
