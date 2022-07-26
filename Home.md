@@ -6,20 +6,9 @@ You can use the "Find page" bar on the right to find what you are interested in.
 
 Categories
 * [FAQ](https://github.com/devitocodes/devito/wiki/FAQ)
-* Installation
-  * [General troubleshooting](https://github.com/devitocodes/devito/wiki/Installation-Issues)
-  * [Install on AMD](https://github.com/devitocodes/devito/wiki/Devito-on-AMD)
-* Development
-  * [Efficient use of DEVITO_JIT_BACKDOOR (custom code)](https://github.com/devitocodes/devito/wiki/Efficient-use-of-DEVITO_JIT_BACKDOOR-in-large-codes-with-many-Operators)
-  * [Tags for commit messages and PR titles](https://github.com/devitocodes/devito/wiki/Tags-for-commit-messages-and-PR-titles)
-* Information on our [Continuous Integration system](https://github.com/devitocodes/devito/wiki/Continuous-Integration-in-Devito)
-* [Roadmap](https://github.com/devitocodes/devito/wiki/Roadmap)
-* OpenMP5 offloading (TBC)
-  * [Guide A la Mathias](https://github.com/devitocodes/devito/wiki/OPENMP-5-GPU-offloading,-docker-image-%5BMathias%5D)
-  * [Guide A la Fabio](https://github.com/devitocodes/devito/wiki/OpenMP-5-GPU-offloading-instructions--%5BFabio%5D)
-  * [Guide A la Italo](https://github.com/devitocodes/devito/wiki/Azure:-Using-Devito-on-multiple-GPUs-with-Clang-11-OpenMP-5.0)
+* [Known installation issues](https://github.com/devitocodes/devito/wiki/Installation-Issues)
+* [Tags for commit messages and PR titles](https://github.com/devitocodes/devito/wiki/Tags-for-commit-messages-and-PR-titles)
 * Azure
-  * [GCC10 on Azure](https://github.com/devitocodes/devito/wiki/Installing-gcc-10.0.1-with-offloading-support-on-Azure)
   * [Devito JupyterHub server for training](https://github.com/devitocodes/devito/wiki/How-to-setup-a-JupyterHub-server-on-Azure-for-using-Devito-in-a-classroom-environment)
   * [Serverless Setup using Dockers, CLI, and Batch Shipyard](https://github.com/slimgroup/Azure2019)
   * [Azure Hyperscale: Using Devito on GPUs with NVIDIA HPC SDK](https://github.com/devitocodes/devito/wiki/Using-Devito-on-GPUs-with-NVIDIA-HPC-SDK)
