@@ -581,6 +581,9 @@ DEVITO_JIT_BACKDOOR=1 python your_code.py
 ```
 This will force Devito to recompile and link the modified C code.
 
+If you have a large codebase with many `Operator`s, here's a [trick](https://github.com/devitocodes/devito/wiki/Efficient-use-of-DEVITO_JIT_BACKDOOR-in-large-codes-with-many-Operators) to speed up your hacking with the JIT backdoor.
+
+
 [top](#Frequently-Asked-Questions)
 
 ## How do I find the source of my bug quickly and get support
