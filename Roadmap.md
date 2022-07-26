@@ -1,3 +1,5 @@
+# NOTE: THIS IS NOW OBSOLETE
+
 ## Prioritized tasks 
 
 1. **Performance benchmarks**
