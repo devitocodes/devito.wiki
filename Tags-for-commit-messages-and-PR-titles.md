@@ -15,8 +15,6 @@ PR title format: ``<tag: title>``
   * builtins: obv
   * bench: anything related to benchmarking and profiling
   * misc: tools, docstring/comment updates, pep8 fixups, etc
-  * mpi: MPI related (this might overlap with `compiler`)
-  * gpu: GPU related (this might overlap with `compiler`)
   * ckp: Checkpointing related
   * sympy: sympy-related patch
   * ci: continuous integration-related
@@ -28,3 +26,8 @@ PR title format: ``<tag: title>``
 * start with an upper case letter
 * start with a verb in first person
 * be as short as possible
+
+Examples:
+
+* `compiler: Fix MPI optimization pass`
+* `install: Update Dockerfiles to new NVidia SDK`
