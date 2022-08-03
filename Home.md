@@ -5,7 +5,7 @@ Here you can find various HOWTO's, guides, FAQ. Contributions are welcome!
 You can use the "Find page" bar on the right to find what you are interested in.
 
 Categories
-* [FAQ](https://github.com/devitocodes/devito/wiki/FAQ)
+* [FAQ](https://github.com/devitocodes/devito/blob/master/FAQ.md)
 * [Known installation issues](https://github.com/devitocodes/devito/wiki/Installation-Issues)
 * [Tags for commit messages and PR titles](https://github.com/devitocodes/devito/wiki/Tags-for-commit-messages-and-PR-titles)
 * Azure
