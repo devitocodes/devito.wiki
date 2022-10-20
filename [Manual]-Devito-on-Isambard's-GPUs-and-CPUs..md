@@ -113,7 +113,8 @@ python -m pip install -U -e .
 module load gcc
 gcc --version
 // For MPI
-module load openmpi/4.0.4/gcc-9.3
+# module load openmpi/4.0.4/gcc-9.3
+module load openmpi/mlnx/gcc/64/4.0.3rc4
 pip3 install mpi4py
 ```
 
@@ -140,3 +141,49 @@ htop
 ```bash
 module load intel/compiler/64/2020/19.1.3
 ```
+
+## MPI - CPU
+- Assuming we already have a python-env with Devito installed
+
+### Interactive run
+```bash
+python -m pip install -U -e .
+module load gcc
+gcc --version
+// For MPI
+# module load openmpi/4.0.4/gcc-9.3
+module load openmpi/mlnx/gcc/64/4.0.3rc4
+pip3 install mpi4py
+
+python3 examples/seismic/acoustic/acoustic_example.py -d 256 256 256 --tn 128
+```
+
+Example .pbs script:
+
+```bash
+#!/bin/bash
+#PBS -q clxq
+#PBS -lselect=2:ncpus=40:ompthreads=40
+#PBS -l walltime=05:00:00
+
+module load gcc
+module load openmpi/mlnx/gcc/64/4.0.3rc4
+
+export DEVITO_LANGUAGE=openmp
+export DEVITO_ARCH=gcc
+export DEVITO_LOGGING=DEBUG #optional
+export OMP_PLACES=cores
+export OMP_PROC_BIND=close
+export DEVITO_AUTOTUNING=aggressive
+# export KMP_AFFINITY=granularity=fine,balanced
+export DEVITO_JIT_BACKDOOR=0
+export DEVITO_MPI=1
+
+
+source  ../environments/python-venv/bin/activate
+
+ls
+
+mpirun -n 2 --bind-to socket --map-by socket python ../devito/examples/seismic/acoustic/acoustic_e$
+```
+
