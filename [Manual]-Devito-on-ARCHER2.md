@@ -1,4 +1,4 @@
-# Installing Devito on COSMA@DURHAM
+# Installing Devito on ARCHER2
 
 ```sh
 # After completing registration
