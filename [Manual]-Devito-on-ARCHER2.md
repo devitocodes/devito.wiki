@@ -3,6 +3,6 @@
 ```sh
 # After completing registration
 # Do `ssh` to your login node (private key needed)
-sh -l username login.cosma.dur.ac.uk
+ssh your_username@login.archer2.ac.uk -vv
 
 module load cray-python
