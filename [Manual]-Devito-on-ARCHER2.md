@@ -25,9 +25,11 @@ pip3 install -e .
 module load cray-mpich
 # Build mpi4py using Cray's wrapper
 env MPICC=/opt/cray/pe/craype/2.7.6/bin/cc pip3 install -r requirements-mpi.txt
+```
 
-
+```
 export OMP_PLACES=cores
+```
 
 .
 .
