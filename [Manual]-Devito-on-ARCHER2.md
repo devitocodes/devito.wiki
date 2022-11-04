@@ -1,8 +1,21 @@
 # Installing Devito on ARCHER2
 
+Read this first: https://docs.archer2.ac.uk/quick-start/quickstart-users/
+
+Important:
+Parallel jobs on ARCHER2 should be run from the work file systems as the home file systems are not available on the compute nodes - you will see a chdir or file not found error if you try to access data on the home file system within a parallel job running on the compute nodes.
+
+
 ```sh
-# After completing registration
+# After completing the registration
 # Do `ssh` to your login node (private key needed)
 ssh your_username@login.archer2.ac.uk -vv
 
+# !!!! cd to work filesystem
 module load cray-python
+# Create a python3 virtual env
+# Load Cray MPI / https://docs.nersc.gov/development/programming-models/mpi/cray-mpich/
+module load cray-mpich
+
+
+
