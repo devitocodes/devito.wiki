@@ -1,4 +1,5 @@
 # Installing Devito on COSMA@DURHAM
+Info on COSMA: https://www.dur.ac.uk/icc/cosma/facilities/dine/
 
 ```sh
 # After completing registration
