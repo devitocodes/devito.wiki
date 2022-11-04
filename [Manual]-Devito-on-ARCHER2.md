@@ -29,4 +29,41 @@ env MPICC=/opt/cray/pe/craype/2.7.6/bin/cc pip3 install -r requirements-mpi.txt
 
 export OMP_PLACES=cores
 
+.
+.
+.
 
+
+
+Example script:
+
+```
+#!/bin/bash
+
+# Slurm job options (job-name, compute nodes, job time)
+#SBATCH --job-name=Example_MPI_Job
+#SBATCH --time=0:20:0
+#SBATCH --nodes=4
+#SBATCH --ntasks-per-node=8
+#SBATCH --cpus-per-task=16
+
+# Replace [budget code] below with your project code (e.g. t01)
+#SBATCH --account=[budget code] 
+#SBATCH --partition=standard
+#SBATCH --qos=standard
+
+
+# Set the number of threads to 16 and specify placement
+#   There are 16 OpenMP threads per MPI process
+#   We want one thread per physical core
+export OMP_NUM_THREADS=16
+export OMP_PLACES=cores
+
+# Launch the parallel job
+#   Using 32 MPI processes
+#   8 MPI processes per node
+#   16 OpenMP threads per MPI process
+#   Additional srun options to pin one thread per physical core
+srun --hint=nomultithread --distribution=block:block ./my_mixed_executable.x arg1 arg2
+
+```
