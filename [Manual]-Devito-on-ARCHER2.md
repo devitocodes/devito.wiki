@@ -14,8 +14,19 @@ ssh your_username@login.archer2.ac.uk -vv
 # !!!! cd to work filesystem
 module load cray-python
 # Create a python3 virtual env
+# Activate it
 # Load Cray MPI / https://docs.nersc.gov/development/programming-models/mpi/cray-mpich/
-module load cray-mpich
 
+
+git clone https://github.com/devitocodes/devito
+pip3 install -e .
+
+
+module load cray-mpich
+# Build mpi4py using Cray's wrapper
+env MPICC=/opt/cray/pe/craype/2.7.6/bin/cc pip3 install -r requirements-mpi.txt
+
+
+export OMP_PLACES=cores
 
 
