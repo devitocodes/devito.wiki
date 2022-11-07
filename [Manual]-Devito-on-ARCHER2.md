@@ -80,3 +80,5 @@ OMP_NUM_THREADS=16 DEVITO_MPI=1 DEVITO_ARCH=cray DEVITO_LANGUAGE=openmp DEVITO_L
 !Add autotuning! Very important!
 
 Notes: autotuning may lead to perf variance from runs to runs. Block shape selected not standard?
+### For interactive jobs:
+https://docs.archer2.ac.uk/user-guide/scheduler/#interactive-jobs
