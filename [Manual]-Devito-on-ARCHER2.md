@@ -11,17 +11,17 @@ Parallel jobs on ARCHER2 should be run from the work file systems as the home fi
 # Do `ssh` to your login node (private key needed)
 ssh your_username@login.archer2.ac.uk -vv
 
-# !!!! cd to work filesystem
+# ch-dir to work filesystem
+cd /work/"project-number"/"project-number"/"username"/
 module load cray-python
 # Create a python3 virtual env
 # Activate it
-# Load Cray MPI / https://docs.nersc.gov/development/programming-models/mpi/cray-mpich/
 
-
+# If devito is not cloned:
 git clone https://github.com/devitocodes/devito
 pip3 install -e .
 
-
+# Load Cray MPI / https://docs.nersc.gov/development/programming-models/mpi/cray-mpich/
 module load cray-mpich
 # Build mpi4py using Cray's wrapper
 env MPICC=/opt/cray/pe/craype/2.7.6/bin/cc pip3 install -r requirements-mpi.txt
@@ -30,12 +30,6 @@ env MPICC=/opt/cray/pe/craype/2.7.6/bin/cc pip3 install -r requirements-mpi.txt
 ```
 export OMP_PLACES=cores
 ```
-
-.
-.
-.
-
-
 
 Example script:
 
