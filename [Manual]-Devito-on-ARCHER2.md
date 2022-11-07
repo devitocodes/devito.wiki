@@ -64,6 +64,10 @@ srun --hint=nomultithread --distribution=block:block ./my_mixed_executable.x arg
 
 ```
 
+```
+salloc --nodes=2 --ntasks-per-node=8 --cpus-per-task=16 --time=01:00:00 --partition=standard --qos=standard --account=d011
+```
+
 ```bash
 # In interactive job
 
