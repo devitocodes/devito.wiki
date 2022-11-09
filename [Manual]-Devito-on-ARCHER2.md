@@ -1,6 +1,9 @@
 # Installing Devito on ARCHER2
 
-Read this first: https://docs.archer2.ac.uk/quick-start/quickstart-users/
+Before you start, important readings:
+https://docs.archer2.ac.uk/quick-start/quickstart-users/
+https://docs.archer2.ac.uk/user-guide/tuning/
+
 
 Important:
 Parallel jobs on ARCHER2 should be run from the work file systems as the home file systems are not available on the compute nodes - you will see a chdir or file not found error if you try to access data on the home file system within a parallel job running on the compute nodes.
