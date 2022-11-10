@@ -1,7 +1,7 @@
 # Installing Devito on ARCHER2
 
-Before you start, important readings:
-https://docs.archer2.ac.uk/quick-start/quickstart-users/
+Before you start, important readings: \
+https://docs.archer2.ac.uk/quick-start/quickstart-users/ \
 https://docs.archer2.ac.uk/user-guide/tuning/
 
 
