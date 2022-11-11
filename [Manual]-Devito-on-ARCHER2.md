@@ -95,3 +95,9 @@ export FI_OFI_RXM_SAR_LIMIT=524288
 export FI_OFI_RXM_BUFFER_SIZE=131072
 export MPICH_SMP_SINGLE_COPY_SIZE=16384
 ```
+
+TO TRY:
+```bash
+module swap craype-network-ofi craype-network-ucx 
+module swap cray-mpich cray-mpich-ucx 
+```
