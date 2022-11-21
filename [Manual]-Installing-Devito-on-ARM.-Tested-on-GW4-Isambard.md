@@ -79,6 +79,7 @@ OMP_NUM_THREADS=32 DEVITO_PLATFORM=arm DEVITO_AUTOTUNING=aggressive DEVITO_LANGU
 `ssh gw4a64fxlogin01`
 
 `qsub -I`
+`qsub -I -q a64fx -lselect=1:ncpus=48,place=scatter`
 
 Modules
 
@@ -139,7 +140,7 @@ export DEVITO_MPI=1
 export OMP_NUM_THREADS=12
 export OMP_PROC_BIND=close
 
-For the Fujitsu compiler:
+For the Fujitsu compiler: #license not available? 21/11/22?
 
 source ~brx-pridley/arm-sve-tools/isambard-fujitsu.bashrc
 export CC=fcc
