@@ -103,3 +103,7 @@ TO TRY:
 module swap craype-network-ofi craype-network-ucx 
 module swap cray-mpich cray-mpich-ucx 
 ```
+
+```
+For example, to place processes sequentially on nodes but round-robin on the 16-core NUMA regions in a single node, you would use the --distribution=block:cyclic option to srun. This type of process placement can be beneficial when a code is memory bound.
+```
