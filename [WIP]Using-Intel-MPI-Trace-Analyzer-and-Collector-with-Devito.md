@@ -1,9 +1,9 @@
 ### Source necessary stuff
 
 ```
-source /opt/intel/oneapi/compiler/latest/env/vars.sh intel64\
-source /opt/intel/oneapi/mpi/latest/env/vars.sh\
-source /opt/intel/oneapi/itac/latest/env/vars.sh\
+source /opt/intel/oneapi/compiler/latest/env/vars.sh intel64
+source /opt/intel/oneapi/mpi/latest/env/vars.sh
+source /opt/intel/oneapi/itac/latest/env/vars.sh
 ```
 
 By default, Trace Collector will produce a large number of files along with the .stf file, which is the primary collection database. However, Trace Collector can consolidate the entire database into a single .stf file by using the following environment variable:
