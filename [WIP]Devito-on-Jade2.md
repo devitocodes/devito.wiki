@@ -9,6 +9,9 @@ https://docs.jade.ac.uk/en/latest/
 ssh -l your_username jade2.hartree.stfc.ac.uk
 
 
+module load use.dev
+module load nvidia-hpc-sdk/21.9-cuda11.0
+
 # ch-dir to work filesystem
 module load python
 # Create a python3 virtual env
@@ -17,11 +20,13 @@ module load python
 # If devito is not cloned:
 git clone https://github.com/devitocodes/devito
 pip3 install -e .
+pip3 install mpi4py
+```
 
-# Load Cray MPI / https://docs.nersc.gov/development/programming-models/mpi/cray-mpich/
-module load cray-mpich
-# Build mpi4py using Cray's wrapper
-env MPICC=/opt/cray/pe/craype/2.7.6/bin/cc pip3 install -r requirements-mpi.txt
+Interactive:
+```
+salloc --partition=devel --gres=gpu:1
+srun --partition=devel --gres=gpu:1 --pty /bin/bash
 ```
 
 ```
