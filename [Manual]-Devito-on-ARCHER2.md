@@ -2,7 +2,7 @@
 
 Before you start, important readings: \
 https://docs.archer2.ac.uk/quick-start/quickstart-users/ \
-https://docs.archer2.ac.uk/user-guide/tuning/
+https://docs.archer2.ac.uk/user-guide/tuning/ \
 https://docs.archer2.ac.uk/user-guide/scheduler/#interconnect-locality
 
 
