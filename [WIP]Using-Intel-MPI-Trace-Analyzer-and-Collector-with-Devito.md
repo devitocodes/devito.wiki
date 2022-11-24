@@ -1,4 +1,4 @@
-### Source necessary stuff
+First, source necessary stuff
 
 ```
 source /opt/intel/oneapi/compiler/latest/env/vars.sh intel64
@@ -8,11 +8,11 @@ source /opt/intel/oneapi/itac/latest/env/vars.sh
 
 By default, Trace Collector will produce a large number of files along with the .stf file, which is the primary collection database. However, Trace Collector can consolidate the entire database into a single .stf file by using the following environment variable:
 
-# To include everything in one file
+Then, to include everything in one file, instead of producing several files
 ```
 export VT_LOGFILE_FORMAT=STFSINGLE
 ```
-### For OpenMP report as well
+To report OpenMP time as well (needs to compiler with icc)
 ```
 export INTEL_LIBITTNOTIFY64=/opt/intel/oneapi/itac/latest/slib/libVT.so
 export KMP_FORKJOIN_FRAMES_MODE=0
