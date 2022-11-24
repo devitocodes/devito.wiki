@@ -37,7 +37,7 @@ pip install -e .
 
 ### Load PGI compilers and CUDA toolkit
 ```
-module load pgi/19.10 
+module load pgi/64/19.10 
 module load cuda10.2/toolkit/10.2.89
 ```
 
