@@ -18,9 +18,9 @@ export INTEL_LIBITTNOTIFY64=/opt/intel/oneapi/itac/latest/slib/libVT.so
 export KMP_FORKJOIN_FRAMES_MODE=0
 ```
 
-
+```
 OMP_PLACES=threads DEVITO_LOGGING=DEBUG DEVITO_LANGUAGE=openmp DEVITO_MPI=full mpiexec.hydra -trace "libVT.so libmpi.so" -n 1 python3 examples/seismic/acoustic/acoustic_example.py -d 100 100 100 --tn 5000
-
+```
 
 Sources:
 [1] https://docs.nersc.gov/tools/performance/itac/#capturing-openmp-behavior
