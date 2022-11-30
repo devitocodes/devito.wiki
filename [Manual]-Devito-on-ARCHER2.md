@@ -28,7 +28,7 @@ pip3 install -e .
 # Load Cray MPI / https://docs.nersc.gov/development/programming-models/mpi/cray-mpich/
 module load cray-mpich
 # Build mpi4py using Cray's wrapper
-env MPICC=/opt/cray/pe/craype/2.7.6/bin/cc pip3 install -r requirements-mpi.txt
+env MPICC=/opt/cray/pe/craype/2.7.6/bin/cc pip3 install --force-reinstall --no-cache-dir -r requirements-mpi.txt
 ```
 
 ```
