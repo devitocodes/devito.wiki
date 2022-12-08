@@ -24,7 +24,9 @@ module load cray-python
 
 # If devito is not cloned:
 git clone https://github.com/devitocodes/devito
+# TOFIX: BUILD WITH PRG-ENV-GNU
 pip3 install -e .
+
 
 # Load Cray MPI / https://docs.nersc.gov/development/programming-models/mpi/cray-mpich/
 module load cray-mpich
