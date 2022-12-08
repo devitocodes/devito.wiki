@@ -24,3 +24,11 @@ OMP_PLACES=threads DEVITO_LOGGING=DEBUG DEVITO_LANGUAGE=openmp DEVITO_MPI=full m
 
 Sources:
 [1] https://docs.nersc.gov/tools/performance/itac/#capturing-openmp-behavior
+
+
+
+### Adding vtune in the game
+```bash
+source /opt/intel/oneapi/vtune/latest/env/vars.sh
+DEVITO_JIT_BACKDOOR=0 DEVITO_LOGGING=DEBUG DEVITO_LANGUAGE=openmp DEVITO_MPI=full mpiexec.hydra -trace "libVT.so libmpi.so" -n 2 -l vtune -quiet -collect hotspots -trace-mpi -result-dir r0_norm_ranks2_edit numactl --cpunodebind=0 --membind=0 python3 toy.py -d 200 200 400 -nt 500
+```
