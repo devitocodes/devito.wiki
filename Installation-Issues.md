@@ -1,5 +1,19 @@
 # Linux
-None known
+### Building pyrevolve without Python.h
+```bash
+...
+  pyrevolve/crevolve.cpp:27:10: fatal error: Python.h: No such file or directory
+     27 | #include "Python.h"
+        |          ^~~~~~~~~~
+  compilation terminated.
+  error: command 'x86_64-linux-gnu-gcc' failed with exit status 1
+...
+```
+Solution
+```bash
+(sudo) apt-get install python3-dev 
+```
+
 
 # OSX
 Most OSX issues we've seen stem from compiler issues. Please make sure you have a functioning C/C++ compiler before trying to install/use Devito. 
