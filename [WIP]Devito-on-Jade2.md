@@ -23,10 +23,12 @@ module load python
 git clone https://github.com/devitocodes/devito
 pip3 install -e .
 pip3 install mpi4py
+
+# ch-dir to work filesystem
+# may look sth like: /jmain02/home/J2AD015/axfxx/xxgxxx-axfxx/devito
 ```
 
-ch-dir to work filesystem
-may look sth like: /jmain02/home/J2AD015/axfxx/xxgxxx-axfxx/devito
+
 
 Interactive:
 ```sh
