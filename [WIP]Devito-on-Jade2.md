@@ -7,8 +7,10 @@ https://docs.jade.ac.uk/en/latest/
 # After completing the registration
 # Do `ssh` to your login node (private key needed)
 ssh -l your_username jade2.hartree.stfc.ac.uk
+```
 
-
+Load env nvidia-hpc sdk
+```sh
 module load use.dev
 module load nvidia-hpc-sdk/21.9-cuda11.0
 
@@ -23,21 +25,18 @@ pip3 install -e .
 pip3 install mpi4py
 ```
 
-# ch-dir to work filesystem
-# may look sth like: /jmain02/home/J2AD015/axfxx/xxgxxx-axfxx/devito
+ch-dir to work filesystem
+may look sth like: /jmain02/home/J2AD015/axfxx/xxgxxx-axfxx/devito
 
 Interactive:
-```
+```sh
 salloc --partition=devel --gres=gpu:1
 srun --partition=devel --gres=gpu:1 --pty /bin/bash
 ```
+
 Then you should be able to run a kernel:
 ```bash
 DEVITO_ARCH=nvc DEVITO_LOGGING=DEBUG DEVITO_PLATFORM=nvidiaX DEVITO_LANGUAGE=openacc python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 120
-```
-
-```
-export OMP_PLACES=cores
 ```
 
 Example script:
@@ -46,7 +45,7 @@ Example script:
 #!/bin/bash
 
 # Slurm job options (job-name, compute nodes, job time)
-#SBATCH --job-name=Example_MPI_Job
+#SBATCH --job-name=Example_GPU_Job
 #SBATCH --time=0:20:0
 #SBATCH --nodes=4
 #SBATCH --ntasks-per-node=8
