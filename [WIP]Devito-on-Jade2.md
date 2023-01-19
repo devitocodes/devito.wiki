@@ -12,7 +12,7 @@ ssh -l your_username jade2.hartree.stfc.ac.uk
 module load use.dev
 module load nvidia-hpc-sdk/21.9-cuda11.0
 
-# ch-dir to work filesystem
+
 module load python
 # Create a python3 virtual env
 # Activate it
@@ -23,10 +23,17 @@ pip3 install -e .
 pip3 install mpi4py
 ```
 
+# ch-dir to work filesystem
+# may look sth like: /jmain02/home/J2AD015/axfxx/xxgxxx-axfxx/devito
+
 Interactive:
 ```
 salloc --partition=devel --gres=gpu:1
 srun --partition=devel --gres=gpu:1 --pty /bin/bash
+```
+Then you should be able to run a kernel:
+```bash
+DEVITO_ARCH=nvc DEVITO_LOGGING=DEBUG DEVITO_PLATFORM=nvidiaX DEVITO_LANGUAGE=openacc python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 120
 ```
 
 ```
