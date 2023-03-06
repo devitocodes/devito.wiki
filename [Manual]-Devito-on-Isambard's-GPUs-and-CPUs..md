@@ -32,12 +32,14 @@ git clone https://github.com/devitocodes/devito.git
 cd devito
 conda env create -f environment-dev.yml
 source activate devito
-pip install -e .
+source
 ```
 
 ### Load PGI compilers and CUDA toolkit
 ```
-module load pgi/64/19.10 
+# module use /lustre/software/x86_64/modulefiles/
+# module load nvhpc/20.11
+module load pgi/64/19.10
 module load cuda10.2/toolkit/10.2.89
 ```
 
@@ -46,7 +48,8 @@ module load cuda10.2/toolkit/10.2.89
 ```bash
 export DEVITO_LANGUAGE=openacc
 export DEVITO_PLATFORM=nvidiaX
-export DEVITO_ARCH=pgcc
+# export DEVITO_ARCH=pgcc
+export DEVITO_ARCH=nvc
 export DEVITO_LOGGING=DEBUG #optional
 ```
 
