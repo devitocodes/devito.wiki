@@ -1,4 +1,4 @@
-# Installing Devito on ARCHER2
+# Installing Devito on Jade2
 
 Before you start, important readings:\
 https://docs.jade.ac.uk/en/latest/
