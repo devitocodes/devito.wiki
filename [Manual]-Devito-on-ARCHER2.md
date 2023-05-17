@@ -95,10 +95,12 @@ https://docs.archer2.ac.uk/user-guide/scheduler/#interactive-jobs
 
 Notes:
 ```bash
-export FI_OFI_RXM_SAR_LIMIT=524288
-export FI_OFI_RXM_BUFFER_SIZE=131072
-export MPICH_SMP_SINGLE_COPY_SIZE=16384
-export CRAY_OMP_CHECK_AFFINITY=TRUE
+# Devito-specific env variables
+export DEVITO_ARCH=cray
+export DEVITO_LANGUAGE=openmp
+export DEVITO_LOGGING=BENCH
+export DEVITO_MPI=1
+export DEVITO_PROFILING=advanced2
 
 # Archer specific
 export MPICH_OFI_STARTUP_CONNECT=1
