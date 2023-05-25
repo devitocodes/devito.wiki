@@ -35,4 +35,9 @@ pip install -r requirements-mpi.txt
 ```
 
 
+For interactive jobs:
+```bash
+qsub -I -l select=1:ncpus=2:mem=8gb -l walltime=02:00:00
+```
+
 
