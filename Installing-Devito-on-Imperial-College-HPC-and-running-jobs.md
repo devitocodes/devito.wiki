@@ -1,6 +1,5 @@
 ### Useful:
 - https://www.imperial.ac.uk/admin-services/ict/self-service/research-support/rcs/computing/job-sizing-guidance/high-throughput/
-# Installing Devito on CX2@IMPERIAL
 
 ```sh
 # Do `ssh` to your login node (Usually logs to AMD EPYC 7742 64-Core Processor)
