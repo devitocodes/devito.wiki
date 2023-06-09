@@ -1,5 +1,9 @@
 Useful:
-- https://www.imperial.ac.uk/admin-services/ict/self-service/research-support/rcs/computing/job-sizing-guidance/high-throughput/
+HPC pages:
+- https://wiki.imperial.ac.uk/display/HPC/High+Performance+Computing
+
+Job sizing guidance
+- https://wiki.imperial.ac.uk/display/HPC/New+Job+sizing+guidance
 
 ```sh
 # Do `ssh` to your login node (Usually logs to AMD EPYC 7742 64-Core Processor)
