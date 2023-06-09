@@ -1,6 +1,7 @@
 Useful:
 HPC pages:
 - https://wiki.imperial.ac.uk/display/HPC/High+Performance+Computing
+- https://wiki.imperial.ac.uk/display/HPC/MPI+Jobs
 
 Job sizing guidance
 - https://wiki.imperial.ac.uk/display/HPC/New+Job+sizing+guidance
