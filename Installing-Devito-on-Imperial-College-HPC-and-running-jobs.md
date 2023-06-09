@@ -8,9 +8,13 @@ ssh gb4018@login.hpc.imperial.ac.uk
 # Load Anaconda personal
 module load anaconda3/personal
 
+# Alternative path with Python3.11
+module load tools/prod
+module load Python/3.11.2-GCCcore-12.2.0-bare
+
 # Load intel compilers (gcc, icc), tools..etc
-module load gcc/11.2.0
-//module load intel-suite
+# module load gcc/11.2.0
+module load intel-compilers/2022.2.1
 module load mpi
 
 # Load git module
@@ -38,6 +42,41 @@ pip install -r requirements-mpi.txt
 For interactive jobs:
 ```bash
 qsub -I -l select=1:ncpus=2:mem=8gb -l walltime=02:00:00
+```
+
+
+
+WIP .PBS:
+
+```
+#!/bin/bash
+
+#PBS -lselect=1:ncpus=24:mem=120gb:mpiprocs=2:ompthreads=12
+#PBS -lwalltime=00:30:00
+
+lscpu
+whoami
+
+cd /rdsgpfs/general/user/$(whoami)/home/devitocodes/devito
+
+export DEVITO_HOME=/rdsgpfs/general/user/$(whoami)/home/devitocodes/devito
+
+module load tools/prod
+module load Python/3.11.2-GCCcore-12.2.0-bare
+source environments/python311-env/bin/activate
+
+module load intel-compilers/2022.2.1
+module load mpi
+
+export DEVITO_ARCH=intel
+export DEVITO_LANGUAGE=openmp
+export DEVITO_LOGGING=DEBUG
+export DEVITO_MPI=1
+
+# export TMPDIR=/rds/general/user/$(whoami)/home/devitocodes/cache
+
+mpiexec python3 $DEVITO_HOME/examples/seismic/acoustic/acoustic_example.py d 100 100 100 -so 8 --tn 200 --autotune aggressive
+
 ```
 
 
