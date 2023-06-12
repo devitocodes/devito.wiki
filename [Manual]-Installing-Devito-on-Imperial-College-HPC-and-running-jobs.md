@@ -17,11 +17,16 @@ module load anaconda3/personal
 module load tools/prod
 module load Python/3.11.2-GCCcore-12.2.0-bare
 
-# Load intel compilers (gcc, icc), tools..etc
-# module load gcc/11.2.0
-module load intel-compilers/2022.2.1
-module load mpi
+# Load OpenMPI
+module load tools/dev
+module load OpenMPI/4.1.4-GCC-12.2.0
 
+# Load intel compilers (gcc, icc), tools..etc
+```bash
+While these nodes will run software built using the Intel MPI and Compiler, we strongly recommend rebuilding your software using GCC and OpenMPI as we observe greater performance with these.
+```
+
+```bash
 # Load git module
 module load git
 
@@ -32,7 +37,7 @@ conda env create -f environment-dev.yml
 source activate devito
 pip install -e .
 
-# If everything went fine you should be able to run a typical operator. i.e.:
+# If everything went fine, you should be able to run a typical operator. i.e.:
 export DEVITO_LOGGING=DEBUG
 export DEVITO_LANGUAGE=openmp
 python examples/seismic/acoustic/acoustic_example.py
@@ -40,7 +45,7 @@ python examples/seismic/acoustic/acoustic_example.py
 For MPI:
 ```
 # Instal MPI requirements
-pip install -r requirements-mpi.txt 
+pip install --force-reinstall --upgrade --no-cache-dir -r requirements-mpi.txt 
 ```
 
 
