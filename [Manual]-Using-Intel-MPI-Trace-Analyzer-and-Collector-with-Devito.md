@@ -11,6 +11,7 @@ By default, Trace Collector will produce a large number of files along with the 
 Then, to include everything in one file, instead of producing several files
 ```
 export VT_LOGFILE_FORMAT=STFSINGLE
+export VT_LOGFILE_NAME=myfile.stf
 ```
 To report OpenMP time as well (needs to compiler with icc)
 ```
@@ -38,4 +39,10 @@ You may need to:
 ```bash
 source /opt/intel/oneapi/vtune/latest/env/vars.sh
 DEVITO_JIT_BACKDOOR=0 DEVITO_LOGGING=DEBUG DEVITO_LANGUAGE=openmp DEVITO_MPI=full mpiexec.hydra -trace "libVT.so libmpi.so" -n 2 -l vtune -quiet -collect hotspots -trace-mpi -result-dir r0_norm_ranks2_edit numactl --cpunodebind=0 --membind=0 python3 toy.py -d 200 200 400 -nt 500
+```
+
+
+```
+export DEVITO_JIT_BACKDOOR=1; export VT_LOGFILE_NAME=default8_pokey.stf; DEVITO_PROFILING=advanced2 DEVITO_ARCH=icc OMP_PLACES=threads DEVITO_LOGGING=DEBUG DEVITO_MPI=full mpiexec.hydra -trace "libVT.so libmpi.so" -n 8 python3 examples/seismic/acoustic/acoustic_example.py -d 400 400 400 --tn 100
+
 ```
