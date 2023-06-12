@@ -30,7 +30,7 @@ module load gcc
 # If devito is not cloned:
 git clone https://github.com/devitocodes/devito
 pip3 install -e .
-pip3 install mpi4py
+CC=nvc CFLAGS="-noswitcherror -tp=px" pip install --ignore-installed --no-cache-dir mpi4py && rm -rf ~/.cache/pip
 
 # ch-dir to work filesystem
 # may look sth like: /jmain02/home/J2AD015/axfxx/xxgxxx-axfxx/devito
