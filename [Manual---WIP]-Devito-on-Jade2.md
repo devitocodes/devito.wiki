@@ -70,3 +70,7 @@ Trying:
 ```bash
 DEVITO_MPI=1 DEVITO_ARCH=nvc++ DEVITO_LOGGING=DEBUG DEVITO_PLATFORM=nvidiaX DEVITO_LANGUAGE=openacc mpirun -n 2 python examples/seismic/acoustic/acoustic_example.py -d 124 124 124 --tn 100
 ```
+
+```bash
+srun --job-name "test-interactive" --gres=gpu:1 --pty bash -i
+```
