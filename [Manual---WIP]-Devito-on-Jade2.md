@@ -68,7 +68,5 @@ srun --partition=devel --gres=gpu:2 --pty /bin/bash
 Trying:
 
 ```bash
-DEVITO_MPI=1 DEVITO_ARCH=nvc DEVITO_LOGGING=DEBUG DEVITO_PLATFORM=nvidiaX DEVITO_LANGUAGE=openacc srun python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 120
+DEVITO_MPI=1 DEVITO_ARCH=nvc++ DEVITO_LOGGING=DEBUG DEVITO_PLATFORM=nvidiaX DEVITO_LANGUAGE=openacc mpirun -n 2 python examples/seismic/acoustic/acoustic_example.py -d 124 124 124 --tn 100
 ```
-
-
