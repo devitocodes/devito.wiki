@@ -20,7 +20,7 @@ module load Python/3.11.2-GCCcore-12.2.0-bare
 # Load OpenMPI
 module load tools/dev
 module load OpenMPI/4.1.4-GCC-12.2.0
-
+```
 # Load intel compilers (gcc, icc), tools..etc
 ```bash
 While these nodes will run software built using the Intel MPI and Compiler, we strongly recommend rebuilding your software using GCC and OpenMPI as we observe greater performance with these.
