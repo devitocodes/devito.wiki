@@ -16,7 +16,7 @@ module load python/3.8.6
 ```
 
 Load env nvidia-hpc sdk
-```sh
+```bash
 module load use.dev
 # This one works best
 module load nvidia-hpc-sdk/21.9-cuda11.0
@@ -36,6 +36,7 @@ The following have been reloaded with a version change:
   1) gcc/5.4.0 => gcc/9.1.0
 ```
 
+```bash
 # If devito is not cloned:
 git clone https://github.com/devitocodes/devito
 pip3 install -e .
