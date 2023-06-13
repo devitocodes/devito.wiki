@@ -61,8 +61,8 @@ srun --partition=devel --gres=gpu:1 --pty /bin/bash
 
 Let's go single node multi-gpu:
 ```sh
-salloc --partition=devel --gres=gpu:1
-srun --partition=devel --gres=gpu:1 --pty /bin/bash
+salloc --partition=devel --gres=gpu:2
+srun --partition=devel --gres=gpu:2 --pty /bin/bash
 ```
 
 Trying:
