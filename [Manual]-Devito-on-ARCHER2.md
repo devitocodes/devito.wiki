@@ -130,3 +130,72 @@ However, you should never assume that MPI_Send buffers your message, so if you h
 It is not enough to say deadlock is an issue in principle, but it runs OK on my laptop so there is no problem in practice. The eager limit is system-dependent so the fact that a message happens to be buffered on your laptop is no guarantee it will be buffered on ARCHER2.
 To check that you have a correct code, replace all instances of MPI_Send / MPI_Isend with MPI_Ssend / MPI_Issend. A correct MPI program should still run correctly when all references to standard send are replaced by synchronous send (since MPI is allowed to implement standard send as synchronous send).
 ```
+
+# Archer2 after upgrade (June 2023), example batch script
+```bash
+#!/bin/bash
+
+# Slurm job options (job-name, compute nodes, job time)
+#SBATCH --job-name=Devito_MPI_Job
+#SBATCH --time=1:20:00
+#SBATCH --nodes=4
+#SBATCH --ntasks-per-node=8
+#SBATCH --cpus-per-task=16
+#SBATCH --switches=1 # Each group has 128 nodes
+
+# Replace [budget code] below with your project code (e.g. t01)
+#SBATCH --account=n03-devito
+#SBATCH --partition=standard
+#SBATCH --qos=standard
+#SBATCH -o ./jobs-full/output-4-full.%j.out # STDOUT
+
+export SRUN_CPUS_PER_TASK=16
+
+module load cray-python
+module load cray-mpich
+source environments/python3-env/bin/activate
+cd devito
+
+# Set the number of threads to 16 and specify placement
+#   There are 16 OpenMP threads per MPI process
+#   We want one thread per physical core
+export OMP_NUM_THREADS=16
+export OMP_PLACES=cores
+
+# Devito-specific env variables
+export DEVITO_ARCH=cray
+export DEVITO_LANGUAGE=openmp
+export DEVITO_LOGGING=DEBUG
+export DEVITO_MPI=full
+export DEVITO_PROFILING=advanced2
+
+# Archer specific
+export MPICH_OFI_STARTUP_CONNECT=1
+export MPICH_OFI_RMA_STARTUP_CONNECT=1
+export FI_OFI_RXM_SAR_LIMIT=524288
+export FI_OFI_RXM_BUFFER_SIZE=131072
+export MPICH_SMP_SINGLE_COPY_SIZE=16384
+export CRAY_OMP_CHECK_AFFINITY=TRUE
+export SLURM_CPU_FREQ_REQ=2250000
+
+# Launch the parallel job
+#   Using nodes x ntasks-per-node MPI processes
+#   8 MPI processes per node
+#   16 OpenMP threads per MPI process
+#   Additional srun options to pin one thread per physical core
+srun --distribution=block:block --hint=nomultithread python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 512 -so 4 -a aggressive
+srun --distribution=block:block --hint=nomultithread python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 512 -so 8 -a aggressive
+srun --distribution=block:block --hint=nomultithread python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 512 -so 12 -a aggressive
+srun --distribution=block:block --hint=nomultithread python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 512 -so 16 -a aggressive
+
+srun --distribution=block:block --hint=nomultithread python examples/seismic/elastic/elastic_example.py -d 1024 1024 1024 --tn 512 -so 4 -a aggressive
+srun --distribution=block:block --hint=nomultithread python examples/seismic/elastic/elastic_example.py -d 1024 1024 1024 --tn 512 -so 8 -a aggressive
+srun --distribution=block:block --hint=nomultithread python examples/seismic/elastic/elastic_example.py -d 1024 1024 1024 --tn 512 -so 12 -a aggressive
+srun --distribution=block:block --hint=nomultithread python examples/seismic/elastic/elastic_example.py -d 1024 1024 1024 --tn 512 -so 16 -a aggressive
+
+srun --distribution=block:block --hint=nomultithread python examples/seismic/tti/tti_example.py -d 1024 1024 1024 --tn 512 -so 4 -a aggressive
+srun --distribution=block:block --hint=nomultithread python examples/seismic/tti/tti_example.py -d 1024 1024 1024 --tn 512 -so 8 -a aggressive
+srun --distribution=block:block --hint=nomultithread python examples/seismic/tti/tti_example.py -d 1024 1024 1024 --tn 512 -so 12 -a aggressive
+srun --distribution=block:block --hint=nomultithread python examples/seismic/tti/tti_example.py -d 1024 1024 1024 --tn 512 -so 16 -a aggressive
+
+```
