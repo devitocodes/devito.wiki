@@ -28,12 +28,11 @@ pip3 install --ignore-installed --no-cache-dir -r requirements-mpi.txt
 #	NVIDIA-HPC-SDK 21.9 with CUDA-11.0, OpenMPI-4.0.5 and GCC-5.4.0 loaded
 
 module load gcc
-(python38-env) -bash-4.2$ module load gcc
-	GCC 9.1.0 environment now loaded
 
-
-The following have been reloaded with a version change:
-  1) gcc/5.4.0 => gcc/9.1.0
+#(python38-env) -bash-4.2$ module load gcc
+#	GCC 9.1.0 environment now loaded
+#The following have been reloaded with a version change:
+#  1) gcc/5.4.0 => gcc/9.1.0
 ```
 
 ```bash
