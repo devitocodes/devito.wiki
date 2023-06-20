@@ -149,7 +149,11 @@ To check that you have a correct code, replace all instances of MPI_Send / MPI_I
 #SBATCH --qos=standard
 #SBATCH -o ./jobs-full/output-4-full.%j.out # STDOUT
 
-export SRUN_CPUS_PER_TASK=16
+# Propagate the cpus-per-task setting from script to srun commands
+#    By default, Slurm does not propagate this setting from the sbatch
+#    options to srun commands in the job script. If this is not done,
+#    process/thread pinning may be incorrect leading to poor performance
+export SRUN_CPUS_PER_TASK=$SLURM_CPUS_PER_TASK
 
 module load cray-python
 module load cray-mpich
