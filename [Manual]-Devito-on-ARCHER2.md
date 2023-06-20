@@ -141,7 +141,7 @@ To check that you have a correct code, replace all instances of MPI_Send / MPI_I
 #SBATCH --nodes=4
 #SBATCH --ntasks-per-node=8
 #SBATCH --cpus-per-task=16
-#SBATCH --switches=1 # Each group has 128 nodes
+#SBATCH --switches=1@360 # Each group has 128 nodes
 
 # Replace [budget code] below with your project code (e.g. t01)
 #SBATCH --account=n03-devito
