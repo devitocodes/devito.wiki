@@ -50,9 +50,6 @@ CC=nvc CFLAGS="-noswitcherror -tp=px" pip install --ignore-installed --no-cache-
 ```
 
 Then you should be able to run a single-node kernel:
-```bash
-DEVITO_ARCH=nvc DEVITO_LOGGING=DEBUG DEVITO_PLATFORM=nvidiaX DEVITO_LANGUAGE=openacc python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 120
-```
 
 Interactive:
 ```sh
