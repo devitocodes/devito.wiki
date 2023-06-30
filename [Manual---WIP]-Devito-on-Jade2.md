@@ -20,7 +20,6 @@ Load env nvidia-hpc sdk
 module load use.dev
 # This one works best
 module load nvidia-hpc-sdk/21.9-cuda11.0
-pip3 install --ignore-installed --no-cache-dir -r requirements-mpi.txt
 
 #-bash-4.2$ module load nvidia-hpc-sdk/21.9-cuda11.0
 #	GCC 5.4.0 environment now loaded
@@ -33,7 +32,11 @@ module load gcc
 #	GCC 9.1.0 environment now loaded
 #The following have been reloaded with a version change:
 #  1) gcc/5.4.0 => gcc/9.1.0
+
+# pip3 install --ignore-installed --no-cache-dir -r requirements-mpi.txt
 ```
+
+
 
 ```bash
 # If devito is not cloned:
