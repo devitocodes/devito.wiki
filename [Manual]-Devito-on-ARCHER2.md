@@ -211,3 +211,7 @@ AMDuProfPcm roofline -X -o /tmp/myroof.csv -- /usr/bin/srun --distribution=block
 ```
 
 AMDuProf is problematic as it requires access to hardware counters, which we cannot get, as no root access is given.
+
+
+
+OMP_NUM_THREADS=4 DEVITO_MPI=1 DEVITO_JIT_BACKDOOR=0 DEVITO_LANGUAGE=openmp DEVITO_LOGGING=DEBUG mpirun -n 2 likwid-perfctr -c L:N:0 -g MEM_SP -o test_%h_%p.txt python examples/seismic/acoustic/acoustic_example.py -d 200 200 200 --tn 200 -so 16
