@@ -207,6 +207,8 @@ srun --distribution=block:block --hint=nomultithread python examples/seismic/tti
 Roofline:
 
 ```
+module load amd-uprof
+
 AMDuProfPcm roofline -X -o /tmp/myroof.csv -- /usr/bin/srun --distribution=block:block --hint=nomultithread python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 512 -so 4 -a aggressive
 ```
 
