@@ -221,3 +221,11 @@ OMP_NUM_THREADS=4 DEVITO_MPI=1 DEVITO_JIT_BACKDOOR=0 DEVITO_LANGUAGE=openmp DEVI
 
 OMP_NUM_THREADS=4 DEVITO_MPI=1 DEVITO_JIT_BACKDOOR=0 DEVITO_LANGUAGE=openmp DEVITO_LOGGING=DEBUG likwid-mpirun -n 2 -g MEM_SP python examples/seismic/acoustic/acoustic_example.py -d 200 200 200 --tn 200 -so 16
 ```
+
+
+Trying with ERT:
+Check: https://github.com/hpc-uk/build-instructions/blob/main/utils/ERT/install_ert_1.1.0_archer2.md
+
+```
+
+```
