@@ -20,12 +20,12 @@ export DEVITO_LANGUAGE=openmp
 #     `software.intel.com/en-us/forums/intel-advisor-xe/topic/780506`
 # Note: we should rather sniff the BLAS library used by NumPy, and set the
 # appropriate env var only
-export OPENBLAS_NUM_THREADS = 1
-export MKL_NUM_THREADS = 1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
 # Note: `Numaexpr`, used by NumPy, also employs threading, so we shall disable
 # it too via the corresponding env var. See:
 #     `stackoverflow.com/questions/17053671/python-how-do-you-stop-numpy-from-multithreading`  # noqa
-export NUMEXPR_NUM_THREADS = 1
+export NUMEXPR_NUM_THREADS=1
 
 # prefix; numactl --cpunodebind=0 advixe-cl -data-limit=500 -project-dir mydir
 
