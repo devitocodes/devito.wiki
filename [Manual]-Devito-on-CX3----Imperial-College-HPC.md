@@ -55,9 +55,7 @@ For interactive jobs:
 qsub -I -l select=1:ncpus=2:mem=8gb -l walltime=02:00:00
 ```
 
-
-
-WIP .PBS:
+WIP .PBS for some intel machine
 
 ```sh
 #!/bin/bash
@@ -90,9 +88,34 @@ mpiexec python3 $DEVITO_HOME/examples/seismic/acoustic/acoustic_example.py d 100
 
 ```
 
-
+For Rome:
 ```sh
+#!/bin/bash
 
+#PBS -lselect=1:ncpus=128:mem=100gb:mpiprocs=8:ompthreads=16
+#PBS -lwalltime=02:00:00
+
+lscpu
+whoami
+
+cd /rdsgpfs/general/user/$(whoami)/home/devitocodes/devito
+
+export DEVITO_HOME=/rdsgpfs/general/user/$(whoami)/home/devitocodes/devito
+
+module load tools/prod
+module load Python/3.11.2-GCCcore-12.2.0-bare
+source environments/python311-env/bin/activate
+
+module load intel-compilers/2022.2.1
+module load mpi
+
+export DEVITO_ARCH=gcc
+export DEVITO_LANGUAGE=openmp
+export DEVITO_LOGGING=DEBUG
+export DEVITO_MPI=1
+
+# export TMPDIR=/rds/general/user/$(whoami)/home/devitocodes/cache
+
+mpiexec python3 $DEVITO_HOME/examples/seismic/acoustic/acoustic_example.py d 100 100 100 -so 8 --tn 200 --autotune aggressive
 
 ```
-
