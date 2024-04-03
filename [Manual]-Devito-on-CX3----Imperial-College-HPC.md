@@ -5,7 +5,7 @@ HPC pages:
 - https://icl-rcs-user-guide.readthedocs.io/en/latest/hpc/queues/classes-of-jobs/
 
 Job sizing guidance
-- https://wiki.imperial.ac.uk/display/HPC/New+Job+sizing+guidance
+- https://icl-rcs-user-guide.readthedocs.io/en/latest/hpc/queues/job-sizing-guidance/
 
 ```sh
 # Do `ssh` to your login node (Usually logs to AMD EPYC 7742 64-Core Processor)
@@ -92,5 +92,7 @@ mpiexec python3 $DEVITO_HOME/examples/seismic/acoustic/acoustic_example.py d 100
 
 
 ```sh
+
+
 ```
 
