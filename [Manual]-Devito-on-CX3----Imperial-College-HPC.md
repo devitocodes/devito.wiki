@@ -51,7 +51,7 @@ pip install --force-reinstall --upgrade --no-cache-dir -r requirements-mpi.txt
 
 
 For interactive jobs:
-```bash
+```sh
 qsub -I -l select=1:ncpus=2:mem=8gb -l walltime=02:00:00
 ```
 
@@ -59,7 +59,7 @@ qsub -I -l select=1:ncpus=2:mem=8gb -l walltime=02:00:00
 
 WIP .PBS:
 
-```
+```sh
 #!/bin/bash
 
 #PBS -lselect=1:ncpus=24:mem=120gb:mpiprocs=2:ompthreads=12
@@ -90,4 +90,7 @@ mpiexec python3 $DEVITO_HOME/examples/seismic/acoustic/acoustic_example.py d 100
 
 ```
 
+
+```sh
+```
 
