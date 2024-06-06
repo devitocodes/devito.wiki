@@ -190,3 +190,9 @@ ls
 mpirun -n 2 --bind-to socket --map-by socket python ../devito/examples/seismic/acoustic/acoustic_e$
 ```
 
+
+### Add for ARM
+
+WIP:
+
+https://gw4-isambard.github.io/docs/user-guide/A64FX.html
