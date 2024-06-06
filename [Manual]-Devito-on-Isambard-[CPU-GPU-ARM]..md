@@ -1,10 +1,10 @@
+Isambard 2 shutdown by end of June
+
 ### Connect to Isambard login node (https://gw4-isambard.github.io/docs/user-guide/jobs.html)
 `ssh username@isambard.gw4.ac.uk` 
 or just
 `ssh login.isambard` 
 
-### Connect to a login node
-`ssh login-01`
 
 ### Start an interactive job on a P100 or V100:
 ```bash
@@ -21,9 +21,10 @@ lspci | grep 'NVIDIA'
 Then:
 ### Activate conda so that python3.6 is loaded
 ```bash
-source /opt/anaconda/bin/activate
+# Assuming a venv exists https://gw4-isambard.github.io/docs/user-guide/software.html#python-virtualenv
+source venv/bin/activate
 python3 --version
-Python 3.6.8 :: Anaconda, Inc.
+Python 3.6.8
 ```
 
 ### Clone and install Devito via Conda
