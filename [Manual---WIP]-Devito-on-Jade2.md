@@ -41,7 +41,6 @@ module load gcc
 ```
 
 
-
 ```bash
 # If devito is not cloned:
 git clone https://github.com/devitocodes/devito
