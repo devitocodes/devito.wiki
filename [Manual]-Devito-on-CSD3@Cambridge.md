@@ -16,18 +16,47 @@ python3.11 -m venv environments/python311
 git clone https://github.com/devitocodes/devito.git
 cd devito
 source environments/python311/bin/activate
+
 pip3 install --upgrade -e .
 
+# Load the default-dawn it also "purges"
+module load purge # Redundant, if you do default-dawn
+module load default-dawn
+module load intel-oneapi-compilers/
 # icx should already be available
-icx --version 
-# Intel(R) oneAPI DPC++/C++ Compiler 2022.1.0 (2022.1.0.20220316)
+icx --version
+# Intel(R) oneAPI DPC++/C++ Compiler 2024.1.0 (2024.1.0.20240308)
 and
 icpx --version
-# Intel(R) oneAPI DPC++/C++ Compiler 2022.1.0 (2022.1.0.20220316)
+# Intel(R) oneAPI DPC++/C++ Compiler 2024.1.0 (2024.1.0.20240308)
 
 
 # If everything went fine, you should be able to run an example operator.
-# Quickly try a cheap one, on a login node
-# i.e.:
+# Quickly try a cheap one, on a login node, i.e.:
 DEVITO_LOGGING=DEBUG DEVITO_ARCH=intel python examples/seismic/acoustic/acoustic_example.py -d 40 40 40
+```
+
+### Now let's try to install mpi4py
+```sh
+# First check what mpiicc is available
+mpiicc --version
+module load intel-oneapi-compilers/
+module load intel-oneapi-mpi
+# Then install mpi4py
+pip3 install --ignore-installed --no-cache-dir -r requirements-mpi.txt
+# and try a small example
+
+```
+
+
+
+```bash
+# Start an interactive job:
+sintr -t 01:00:00 --exclusive -A TRAINING-DAWN-GPU -p pvc -n 1 -c 24 --gres=gpu:1
+```
+
+
+```bash
+# 
+
 ```
