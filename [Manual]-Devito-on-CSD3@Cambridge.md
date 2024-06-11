@@ -28,6 +28,6 @@ icpx --version
 
 # If everything went fine, you should be able to run an example operator.
 # Quickly try a cheap one, on a login node
-i.e.:
+# i.e.:
 DEVITO_LOGGING=DEBUG DEVITO_ARCH=intel python examples/seismic/acoustic/acoustic_example.py -d 40 40 40
 ```
