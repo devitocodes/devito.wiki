@@ -53,6 +53,12 @@ pip3 install --ignore-installed --no-cache-dir -r requirements-mpi.txt
 ```bash
 # Start an interactive job:
 sintr -t 01:00:00 --exclusive -A TRAINING-DAWN-GPU -p pvc -n 1 -c 24 --gres=gpu:1
+
+# If you have a problem with some shortcuts in an interactive job on dawn,  you can try to launch a job with the command below, to avoid
+# running screen, which sintr script does:
+
+salloc  -t 01:00:00 -A TRAINING-DAWN-GPU -p pvc -n 1 -c 24 --gres=gpu:1 srun --interactive --preserve-env --pty bash
+
 ```
 
 
