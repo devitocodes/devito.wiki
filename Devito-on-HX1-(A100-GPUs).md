@@ -38,5 +38,16 @@ python3 -m pip install -e .
 Load env nvidia-hpc sdk
 ```bash
 module load tools/gpu-headnode
+module load nvidia/hpc_sdk/21.3
+# gets you:
+```
+_Loading nvidia/hpc_sdk/21.3_
+  _Loading requirement: mpi/intel-2019_
 
+
+```
+# Installation of mpi4py completes file with the above
+python3 -m pip install -r requirements-mpi.txt
+
+```
 
