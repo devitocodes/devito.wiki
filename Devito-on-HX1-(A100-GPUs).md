@@ -7,6 +7,7 @@ Additional advice on using the HPC service may be found from the [main HPC user 
 If you have been granted access to a Research Data Store project space, please take the time to read our [Research Data Store](https://icl-rcs-user-guide.readthedocs.io/en/latest/rds/) guide.
 
 # Manual for running on HX1
+https://icl-rcs-user-guide.readthedocs.io/en/latest/hpc/pilot/hx1/
 
 # Installing Devito on HX1
 
