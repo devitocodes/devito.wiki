@@ -8,36 +8,35 @@ If you have been granted access to a Research Data Store project space, please t
 
 # Manual for running on HX1
 
-
-
-# WIP
 # Installing Devito on HX1
-
-
 
 ```sh
 # After completing the registration
-# Do `ssh` to your login node (private key needed)
-ssh -l your_username jade2.hartree.stfc.ac.uk
+# Do `ssh` to your login node (password only, no keys are used)
+ssh -oPubkeyAuthentication=no gb4018@login.hpc.ic.ac.uk
+```
+
+```
+# To quickly see the available versions of any software do not forget that you can do:
+module avail -t 2>&1 | grep -i <keyword>
+# e.g.
+module avail -t 2>&1 | grep -i nvidia
 ```
 
 ```bash
-# Create a python3 virtual env and activate it
-module load python/3.8.6
+# https://icl-rcs-user-guide.readthedocs.io/en/latest/hpc/applications/easybuild/
+# First, load the production tools
+
+module load tools/prod
+# Load Python, create virtual env and activate it
+module load Python/3.11.3-GCCcore-12.3.0
+...create activate and then...
+python3 -m pip install -e .
+
 ```
 
 Load env nvidia-hpc sdk
 ```bash
-module load use.dev
-# This one works best
-module load nvidia-hpc-sdk/22.11-cuda11.8
-
-#-bash-4.2$ module load nvidia-hpc-sdk/21.9-cuda11.0
-#	GCC 5.4.0 environment now loaded
-#
-#	NVIDIA-HPC-SDK 21.9 with CUDA-11.0, OpenMPI-4.0.5 and GCC-5.4.0 loaded
-# [ggb92-axf03@dgk328 ~]$ module load nvidia-hpc-sdk/22.11-cuda11.8 
-#	NVIDIA-HPC-SDK 21.9 with CUDA-11.0 and OpenMPI-4.0.5 loaded
-# [ggb92-axf03@dgk328 ~]$ 
+module load tools/gpu-headnode
 
 
