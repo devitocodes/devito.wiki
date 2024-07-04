@@ -14,7 +14,7 @@ https://icl-rcs-user-guide.readthedocs.io/en/latest/hpc/pilot/hx1/
 ```sh
 # After completing the registration
 # Do `ssh` to your login node (password only, no keys are used)
-ssh -oPubkeyAuthentication=no gb4018@login.hpc.ic.ac.uk
+ssh -oPubkeyAuthentication=no gb4018@login.hx1.hpc.ic.ac.uk
 ```
 
 ```
