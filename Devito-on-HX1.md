@@ -1,7 +1,14 @@
-Before you start, important readings:\
-https://docs.jade.ac.uk/en/latest/
+You have been granted access to the [Imperial College Research Computing Service](https://www.imperial.ac.uk/admin-services/ict/self-service/research-support/rcs/) systems.
+
+If you have been granted access to the HPC service, please take the time to read our [Getting Started](https://icl-rcs-user-guide.readthedocs.io/en/latest/hpc/getting-started/) guide which is hosted on our [ICL RCS readthedocs site](https://icl-rcs-user-guide.readthedocs.io/).
+
+Additional advice on using the HPC service may be found from the [main HPC user guide](https://icl-rcs-user-guide.readthedocs.io/en/latest/hpc/).
+
+If you have been granted access to a Research Data Store project space, please take the time to read our [Research Data Store](https://icl-rcs-user-guide.readthedocs.io/en/latest/rds/) guide.
 
 # Manual for running on HX1
+
+
 
 # WIP
 # Installing Devito on HX1
