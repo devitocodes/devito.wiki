@@ -33,7 +33,6 @@ module load tools/prod
 module load Python/3.11.3-GCCcore-12.3.0
 # ...create activate and then...
 python3 -m pip install -e .
-
 ```
 
 Load env nvidia-hpc sdk
@@ -45,11 +44,9 @@ module load nvidia/hpc_sdk/21.3
 _Loading nvidia/hpc_sdk/21.3_
   _Loading requirement: mpi/intel-2019_
 
-
 ```bash
 # Installation of mpi4py completes file with the above
 python3 -m pip install -r requirements-mpi.txt
-
 ```
 
 
@@ -60,5 +57,23 @@ qsub -I -l walltime=01:30:00 -l select=1:ncpus=8:mem=32gb:ngpus=1
 nvidia-smi --query-gpu=gpu_name --format=csv
 # name
 # NVIDIA A100-SXM4-80GB
+
+module load tools/eb-dev
+module load NVHPC/22.7-CUDA-11.7.0
+
+# Should this be the right one for MPI?
+module load intel/2023b
+```
+
+```bash
+module load tools/eb-dev
+module load NVHPC/22.7-CUDA-11.7.0
+module load intel/2023b
+module load Python/3.11.5-GCCcore-13.2.0 
+
+
+DEVITO_LANGUAGE=openacc DEVITO_LOGGING=DEBUG DEVITO_PLATFORM=nvidiaX DEVITO_COMPILER=nvcc python examples/seismic/acoustic/acoustic_example.py -d 256 256 256 --tn 256
+# ... 0.29 secs, 17.14 Gpts/s
+
 
 ```
