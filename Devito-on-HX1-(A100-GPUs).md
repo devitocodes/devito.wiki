@@ -17,7 +17,7 @@ https://icl-rcs-user-guide.readthedocs.io/en/latest/hpc/pilot/hx1/
 ssh -oPubkeyAuthentication=no gb4018@login.hx1.hpc.ic.ac.uk
 ```
 
-```
+```bash
 # To quickly see the available versions of any software do not forget that you can do:
 module avail -t 2>&1 | grep -i <keyword>
 # e.g.
@@ -31,7 +31,7 @@ module avail -t 2>&1 | grep -i nvidia
 module load tools/prod
 # Load Python, create virtual env and activate it
 module load Python/3.11.3-GCCcore-12.3.0
-...create activate and then...
+# ...create activate and then...
 python3 -m pip install -e .
 
 ```
@@ -46,9 +46,19 @@ _Loading nvidia/hpc_sdk/21.3_
   _Loading requirement: mpi/intel-2019_
 
 
-```
+```bash
 # Installation of mpi4py completes file with the above
 python3 -m pip install -r requirements-mpi.txt
 
 ```
 
+
+```bash
+# Requesting an interactive job
+qsub -I -l walltime=01:30:00 -l select=1:ncpus=8:mem=32gb:ngpus=1
+
+nvidia-smi --query-gpu=gpu_name --format=csv
+# name
+# NVIDIA A100-SXM4-80GB
+
+```
