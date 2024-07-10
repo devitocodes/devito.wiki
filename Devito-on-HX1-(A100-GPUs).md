@@ -84,3 +84,9 @@ DEVITO_COMPILER=nvc
 mpirun -n 2 python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 512
 
 ```
+
+
+# Useful to monitor status of the submitted jobs
+```bash
+watch -n 10 'qstat -u $(whoami)'
+```
