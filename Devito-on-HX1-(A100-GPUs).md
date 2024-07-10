@@ -46,7 +46,8 @@ nvidia-smi --query-gpu=gpu_name --format=csv
 
 module load tools/eb-dev
 module load NVHPC/23.7-CUDA-12.2.0
-module load OpenMPI/4.1.5-GCC-12.3.0
+# DROP (but check in a new env if we can compile mpi4py with its own mpi)
+# module load OpenMPI/4.1.5-GCC-12.3.0
 module load Python/3.11.5-GCCcore-13.2.0
 ```
 
@@ -55,4 +56,24 @@ export PATH=/gpfs/easybuild/prod/software/NVHPC/23.7-CUDA-12.2.0/Linux_x86_64/23
 
 DEVITO_LANGUAGE=openacc DEVITO_LOGGING=DEBUG DEVITO_PLATFORM=nvidiaX DEVITO_COMPILER=nvcc python examples/seismic/acoustic/acoustic_example.py -d 256 256 256 --tn 256
 # ... 0.29 secs, 17.14 Gpts/s
+```
+
+
+# The job file
+
+```bash
+
+module load NVHPC/23.7-CUDA-12.2.0
+module load Python/3.11.5-GCCcore-13.2.0
+export PATH=/gpfs/easybuild/prod/software/NVHPC/23.7-CUDA-12.2.0/Linux_x86_64/23.7/comm_libs/mpi/bin:$PATH
+
+cd devito
+
+DEVITO_MPI=1
+DEVITO_LANGUAGE=openacc
+DEVITO_LOGGING=DEBUG
+DEVITO_PLATFORM=nvidiaX
+DEVITO_COMPILER=nvc
+mpirun -n 2 python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 512
+
 ```
