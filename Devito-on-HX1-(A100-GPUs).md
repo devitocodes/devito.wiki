@@ -63,6 +63,13 @@ DEVITO_LANGUAGE=openacc DEVITO_LOGGING=DEBUG DEVITO_PLATFORM=nvidiaX DEVITO_COMP
 
 ```bash
 
+#!/bin/bash
+#PBS -l walltime=00:30:00
+#PBS -l select=1:ncpus=8:mpiprocs=2:mem=200gb:ngpus=2:gpu_type=A100
+
+cd $PBS_O_WORKDIR
+cat $PBS_NODEFILE
+
 module load NVHPC/23.7-CUDA-12.2.0
 module load Python/3.11.5-GCCcore-13.2.0
 export PATH=/gpfs/easybuild/prod/software/NVHPC/23.7-CUDA-12.2.0/Linux_x86_64/23.7/comm_libs/mpi/bin:$PATH
