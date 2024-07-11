@@ -4,7 +4,6 @@
 Before you start, important readings:\
 https://docs.jade.ac.uk/en/latest/
 
-
 ```sh
 # After completing the registration
 # Do `ssh` to your login node (private key needed)
@@ -41,7 +40,6 @@ module load gcc
 # pip3 install --ignore-installed --no-cache-dir -r requirements-mpi.txt
 ```
 
-
 ```bash
 # If devito is not cloned:
 git clone https://github.com/devitocodes/devito
@@ -76,4 +74,10 @@ DEVITO_MPI=1 DEVITO_ARCH=nvc++ DEVITO_LOGGING=DEBUG DEVITO_PLATFORM=nvidiaX DEVI
 
 ```bash
 srun --job-name "test-interactive" --gres=gpu:1 --pty bash -i
+```
+
+
+We cannot find stddef.h
+```
+module load llvm
 ```
