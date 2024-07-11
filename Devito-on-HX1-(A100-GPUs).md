@@ -37,7 +37,7 @@ python3 -m pip install -e .
 
 ```bash
 # Requesting an interactive job
-qsub -I -l walltime=01:30:00 -l select=1:ncpus=8:mem=32gb:ngpus=1
+qsub -I -l walltime=01:30:00 -l select=1:ncpus=64:mem=200gb:ngpus=1::gpu_type=A100
 
 # See the available GPUs
 nvidia-smi --query-gpu=gpu_name --format=csv
