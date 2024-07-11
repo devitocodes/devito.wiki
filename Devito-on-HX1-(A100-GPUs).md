@@ -64,7 +64,7 @@ DEVITO_LANGUAGE=openacc DEVITO_LOGGING=DEBUG DEVITO_PLATFORM=nvidiaX DEVITO_COMP
 ```bash
 
 #!/bin/bash
-#PBS -l walltime=00:30:00
+#PBS -l walltime=00:40:00
 #PBS -l select=1:ncpus=8:mpiprocs=2:mem=200gb:ngpus=2:gpu_type=A100
 
 cd $PBS_O_WORKDIR
@@ -76,12 +76,22 @@ export PATH=/gpfs/easybuild/prod/software/NVHPC/23.7-CUDA-12.2.0/Linux_x86_64/23
 
 cd devito
 
-DEVITO_MPI=1
-DEVITO_LANGUAGE=openacc
-DEVITO_LOGGING=DEBUG
-DEVITO_PLATFORM=nvidiaX
-DEVITO_COMPILER=nvc
-mpirun -n 2 python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 512
+export DEVITO_MPI=1
+export DEVITO_LANGUAGE=openacc
+export DEVITO_LOGGING=DEBUG
+export DEVITO_PLATFORM=nvidiaX
+export DEVITO_COMPILER=nvc
+
+mpirun -n 2 python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 1024 -so 8
+mpirun -n 2 python examples/seismic/elastic/elastic_example.py -d 1024 1024 1024 --tn 1024 -so 8
+mpirun -n 2 python examples/seismic/tti/tti_example.py -d 1024 1024 1024 --tn 1024 -so 8
+mpirun -n 2 python examples/seismic/viscoelastic/viscoelastic_example.py -d 1024 1024 1024 --tn 1024 -so 8
+
+mpirun -n 2 python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 1024 -so 12
+mpirun -n 2 python examples/seismic/elastic/elastic_example.py -d 1024 1024 1024 --tn 1024 -so 12
+mpirun -n 2 python examples/seismic/tti/tti_example.py -d 1024 1024 1024 --tn 1024 -so 12
+mpirun -n 2 python examples/seismic/viscoelastic/viscoelastic_example.py -d 1024 1024 1024 --tn 1024 -so 12
+
 
 ```
 
