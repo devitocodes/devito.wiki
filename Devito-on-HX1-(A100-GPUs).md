@@ -99,4 +99,5 @@ mpirun -n 2 python examples/seismic/viscoelastic/viscoelastic_example.py -d 1024
 # Useful to monitor status of the submitted jobs
 ```bash
 watch -n 10 'qstat -u $(whoami)'
+watch -n 10 'qstat | grep v1_a100'
 ```
