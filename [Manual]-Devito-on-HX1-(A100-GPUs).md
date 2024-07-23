@@ -101,3 +101,7 @@ mpirun -n 2 python examples/seismic/viscoelastic/viscoelastic_example.py -d 1024
 watch -n 10 'qstat -T -u $(whoami)'
 watch -n 10 'qstat | grep v1_a100'
 ```
+
+```
+qsub -I -l walltime=00:30:00 -l select=2:ncpus=8:mem=200gb:mpiprocs=1:ngpus=1:gpu_type=A100
+```
