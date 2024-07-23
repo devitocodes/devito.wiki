@@ -11,17 +11,22 @@ Job sizing guidance
 ```sh
 # Do `ssh` to your login node (Usually logs to AMD EPYC 7742 64-Core Processor)
 ssh gb4018@login.hpc.imperial.ac.uk
+# Do `ssh` to your login node (Usually logs to Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz)
+ssh -oPubkeyAuthentication=no gb4018@login.cx3.hpc.ic.ac.uk
 
 # Load Anaconda personal
 module load anaconda3/personal
 
 # Alternative path with Python3.11
 module load tools/prod
-module load Python/3.11.2-GCCcore-12.2.0-bare
+# module load Python/3.11.2-GCCcore-12.2.0-bare
+module load Python/3.11.5-GCCcore-13.2.0 
+
 
 # Load OpenMPI
 module load tools/dev
-module load OpenMPI/4.1.4-GCC-12.2.0
+# module load OpenMPI/4.1.4-GCC-12.2.0
+module load OpenMPI/4.1.6-GCC-13.2.0
 ```
 # Load intel compilers (gcc, icc), tools..etc
 ```bash
@@ -40,6 +45,7 @@ source activate devito
 pip install -e .
 
 # If everything went fine, you should be able to run a typical operator. i.e.:
+source ../../environments/python3.11.5-env/bin/activate
 export DEVITO_LOGGING=DEBUG
 export DEVITO_LANGUAGE=openmp
 python examples/seismic/acoustic/acoustic_example.py
@@ -47,7 +53,10 @@ python examples/seismic/acoustic/acoustic_example.py
 For MPI:
 ```
 # Instal MPI requirements
-pip install --force-reinstall --upgrade --no-cache-dir -r requirements-mpi.txt 
+python3 -m pip install --force-reinstall --upgrade --no-cache-dir -r requirements-mpi.txt 
+
+# Do a test run, it should work
+DEVITO_MPI=1 mpirun -n 2 python3 examples/seismic/acoustic/acoustic_example.py
 ```
 
 
