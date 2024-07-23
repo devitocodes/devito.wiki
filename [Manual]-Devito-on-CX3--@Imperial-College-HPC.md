@@ -138,7 +138,7 @@ mpiexec python3 $DEVITO_HOME/examples/seismic/acoustic/acoustic_example.py d 100
 # GPUs on CX3 ?
 
 ```
-
+qsub -I -l select=1:ncpus=16:mem=96gb:mpiprocs=1:ngpus=1:gpu_type=RTX6000 -l walltime=02:00:00
 
 
 ```
