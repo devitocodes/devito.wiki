@@ -62,7 +62,11 @@ DEVITO_MPI=1 mpirun -n 2 python3 examples/seismic/acoustic/acoustic_example.py
 
 For interactive jobs:
 ```sh
-qsub -I -l select=1:ncpus=2:mem=8gb -l walltime=02:00:00
+qsub -I -l select=2:ncpus=16:mem=8gb:mpiprocs=2:ompthreads=8 -l walltime=02:00:00
+module load Python/3.11.5-GCCcore-13.2.0 
+module load OpenMPI/4.1.6-GCC-13.2.0
+
+
 ```
 
 WIP .PBS for some intel machine
@@ -76,7 +80,8 @@ WIP .PBS for some intel machine
 lscpu
 whoami
 
-cd /rdsgpfs/general/user/$(whoami)/home/devitocodes/devito
+# cd /rdsgpfs/general/user/$(whoami)/home/devitocodes/devito
+cd /rds/general/user/$(whoami)/home/devitocodes/devito
 
 export DEVITO_HOME=/rdsgpfs/general/user/$(whoami)/home/devitocodes/devito
 
@@ -129,3 +134,12 @@ export DEVITO_MPI=1
 mpiexec python3 $DEVITO_HOME/examples/seismic/acoustic/acoustic_example.py d 100 100 100 -so 8 --tn 200 --autotune aggressive
 
 ```
+
+# GPUs on CX3 ?
+
+```
+
+
+
+```
+
