@@ -14,19 +14,17 @@ ssh gb4018@login.hpc.imperial.ac.uk
 # Do `ssh` to your login node (Usually logs to Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz)
 ssh -oPubkeyAuthentication=no gb4018@login.cx3.hpc.ic.ac.uk
 
-# Load Anaconda personal
-module load anaconda3/personal
+# Check loaded modules, you should have tools/prod
+module list
 
-# Alternative path with Python3.11
-module load tools/prod
+# If not load `module load tools/prod`
 # module load Python/3.11.2-GCCcore-12.2.0-bare
-module load Python/3.11.5-GCCcore-13.2.0 
-
-
+module load Python/3.11.5-GCCcore-13.2.0
 # Load OpenMPI
-module load tools/dev
-# module load OpenMPI/4.1.4-GCC-12.2.0
-module load OpenMPI/4.1.6-GCC-13.2.0
+# module load tools/dev
+module load OpenMPI/4.1.6-GCC-13.2.0  # Necessary for installing reqs-mpi
+
+
 ```
 # Load intel compilers (gcc, icc), tools..etc
 ```bash
@@ -34,15 +32,8 @@ While these nodes will run software built using the Intel MPI and Compiler, we s
 ```
 
 ```bash
-# Load git module
+# Other useful modules, e.g. git
 module load git
-
-# Following instructions from https://github.com/opesci/devito
-git clone https://github.com/devitocodes/devito.git
-cd devito
-conda env create -f environment-dev.yml
-source activate devito
-pip install -e .
 
 # If everything went fine, you should be able to run a typical operator. i.e.:
 source ../../environments/python3.11.5-env/bin/activate
@@ -53,7 +44,7 @@ python examples/seismic/acoustic/acoustic_example.py
 For MPI:
 ```
 # Instal MPI requirements
-python3 -m pip install --force-reinstall --upgrade --no-cache-dir -r requirements-mpi.txt 
+python3 -m pip install --force-reinstall --upgrade --no-cache-dir -r requirements-mpi.txt
 
 # Do a test run, it should work
 DEVITO_MPI=1 mpirun -n 2 python3 examples/seismic/acoustic/acoustic_example.py
@@ -69,7 +60,6 @@ module load OpenMPI/4.1.6-GCC-13.2.0
 
 ```
 
-WIP .PBS for some intel machine
 
 ```sh
 #!/bin/bash
@@ -80,19 +70,20 @@ WIP .PBS for some intel machine
 lscpu
 whoami
 
-# cd /rdsgpfs/general/user/$(whoami)/home/devitocodes/devito
 cd /rds/general/user/$(whoami)/home/devitocodes/devito
 
-export DEVITO_HOME=/rdsgpfs/general/user/$(whoami)/home/devitocodes/devito
+export DEVITO_HOME=/rds/general/user/$(whoami)/home/devitocodes/devito
 
 module load tools/prod
-module load Python/3.11.2-GCCcore-12.2.0-bare
-source environments/python311-env/bin/activate
+module load Python/3.11.5-GCCcore-13.2.0 
+module load OpenMPI/4.1.6-GCC-13.2.0
 
-module load intel-compilers/2022.2.1
-module load mpi
+source ../../environments/python3.11.5-env/bin/activate
 
-export DEVITO_ARCH=intel
+# module load intel-compilers/2022.2.1
+# module load mpi
+
+# export DEVITO_ARCH=intel
 export DEVITO_LANGUAGE=openmp
 export DEVITO_LOGGING=DEBUG
 export DEVITO_MPI=1
@@ -113,9 +104,9 @@ For Rome:
 lscpu
 whoami
 
-cd /rdsgpfs/general/user/$(whoami)/home/devitocodes/devito
+cd /rds/general/user/$(whoami)/home/devitocodes/devito
 
-export DEVITO_HOME=/rdsgpfs/general/user/$(whoami)/home/devitocodes/devito
+export DEVITO_HOME=/rds/general/user/$(whoami)/home/devitocodes/devito
 
 module load tools/prod
 module load Python/3.11.2-GCCcore-12.2.0-bare
@@ -139,6 +130,8 @@ mpiexec python3 $DEVITO_HOME/examples/seismic/acoustic/acoustic_example.py d 100
 
 ```
 qsub -I -l select=1:ncpus=16:mem=96gb:mpiprocs=1:ngpus=1:gpu_type=RTX6000 -l walltime=02:00:00
+
+
 
 
 ```
