@@ -104,4 +104,5 @@ watch -n 10 'qstat | grep v1_a100'
 
 ```
 qsub -I -l walltime=00:30:00 -l select=2:ncpus=8:mem=200gb:mpiprocs=1:ngpus=1:gpu_type=A100
+qsub -I -l walltime=02:30:00 -l select=2:ncpus=8:mem=200gb:mpiprocs=1:ngpus=1:gpu_type=A100 -l place=scatter
 ```
