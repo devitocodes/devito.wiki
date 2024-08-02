@@ -74,6 +74,12 @@ module load NVHPC/23.7-CUDA-12.2.0
 module load Python/3.11.5-GCCcore-13.2.0
 export PATH=/gpfs/easybuild/prod/software/NVHPC/23.7-CUDA-12.2.0/Linux_x86_64/23.7/comm_libs/mpi/bin:$PATH
 
+export HPCSDK_HOME=/gpfs/easybuild/prod/software/NVHPC/23.7-CUDA-12.2.0/Linux_x86_64/23.7/
+
+# export PATH=/gpfs/easybuild/prod/software/NVHPC/23.7-CUDA-12.2.0/Linux_x86_64/23.7/comm_libs/hpcx/bin:$PATH
+
+
+
 cd devito
 
 export DEVITO_MPI=1
