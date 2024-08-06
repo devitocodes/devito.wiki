@@ -77,7 +77,7 @@ export PATH=/gpfs/easybuild/prod/software/NVHPC/23.7-CUDA-12.2.0/Linux_x86_64/23
 export HPCSDK_HOME=/gpfs/easybuild/prod/software/NVHPC/23.7-CUDA-12.2.0/Linux_x86_64/23.7/
 
 # export PATH=/gpfs/easybuild/prod/software/NVHPC/23.7-CUDA-12.2.0/Linux_x86_64/23.7/comm_libs/hpcx/bin:$PATH
-# module load OpenMPI/4.1.4-NVHPC-22.7-CUDA-11.7.0 ?
+module load OpenMPI/4.1.4-NVHPC-22.7-CUDA-11.7.0 ?
 
 
 
@@ -115,4 +115,9 @@ watch -n 0.1 'nvidia-smi'
 ```
 qsub -I -l walltime=00:30:00 -l select=2:ncpus=8:mem=200gb:mpiprocs=1:ngpus=1:gpu_type=A100
 qsub -I -l walltime=02:30:00 -l select=2:ncpus=8:mem=200gb:mpiprocs=1:ngpus=1:gpu_type=A100 -l place=scatter
+```
+
+
+```
+mpirun -n 4 --map-by ppr:2:node -hostfile $PBS_NODEFILE --report-bindings python examples/seismic/elastic/elastic_example.py -d 1024 1024 1024 --tn 1024 -so 8
 ```
