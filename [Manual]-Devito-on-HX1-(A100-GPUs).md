@@ -87,6 +87,7 @@ cd devito
 export DEVITO_MPI=1
 export DEVITO_LANGUAGE=openacc
 export DEVITO_LOGGING=DEBUG
+export DEVITO_PROFILING=advanced2
 export DEVITO_PLATFORM=nvidiaX
 export DEVITO_COMPILER=nvc
 
