@@ -90,6 +90,7 @@ export DEVITO_LOGGING=DEBUG
 export DEVITO_PLATFORM=nvidiaX
 export DEVITO_COMPILER=nvc
 
+# mpirun -n 4 --map-by ppr:2:node -hostfile $PBS_NODEFILE --report-bindings python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 1024 -so 12
 mpirun -n 2 python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 1024 -so 8
 mpirun -n 2 python examples/seismic/elastic/elastic_example.py -d 1024 1024 1024 --tn 1024 -so 8
 mpirun -n 2 python examples/seismic/tti/tti_example.py -d 1024 1024 1024 --tn 1024 -so 8
@@ -108,6 +109,7 @@ mpirun -n 2 python examples/seismic/viscoelastic/viscoelastic_example.py -d 1024
 ```bash
 watch -n 10 'qstat -T -u $(whoami)'
 watch -n 10 'qstat | grep v1_a100'
+watch -n 0.1 'nvidia-smi'
 ```
 
 ```
