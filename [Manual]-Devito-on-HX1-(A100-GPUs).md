@@ -77,7 +77,7 @@ export PATH=/gpfs/easybuild/prod/software/NVHPC/23.7-CUDA-12.2.0/Linux_x86_64/23
 export HPCSDK_HOME=/gpfs/easybuild/prod/software/NVHPC/23.7-CUDA-12.2.0/Linux_x86_64/23.7/
 
 # export PATH=/gpfs/easybuild/prod/software/NVHPC/23.7-CUDA-12.2.0/Linux_x86_64/23.7/comm_libs/hpcx/bin:$PATH
-module load OpenMPI/4.1.4-NVHPC-22.7-CUDA-11.7.0 ?
+module load OpenMPI/4.1.4-NVHPC-22.7-CUDA-11.7.0
 
 
 
@@ -93,15 +93,14 @@ export DEVITO_COMPILER=nvc
 
 # mpirun -n 4 --map-by ppr:2:node -hostfile $PBS_NODEFILE --report-bindings python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 1024 -so 12
 mpirun -n 2 python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 1024 -so 8
-mpirun -n 2 python examples/seismic/elastic/elastic_example.py -d 1024 1024 1024 --tn 1024 -so 8
-mpirun -n 2 python examples/seismic/tti/tti_example.py -d 1024 1024 1024 --tn 1024 -so 8
-mpirun -n 2 python examples/seismic/viscoelastic/viscoelastic_example.py -d 1024 1024 1024 --tn 1024 -so 8
+mpirun -n 2 python examples/seismic/elastic/elastic_example.py -d 768 768 768 --tn 1024 -so 8
+mpirun -n 2 python examples/seismic/tti/tti_example.py -d 768 768 768 --tn 1024 -so 8
+mpirun -n 2 python examples/seismic/viscoelastic/viscoelastic_example.py -d 768 768 768 --tn 1024 -so 8
 
 mpirun -n 2 python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 1024 -so 12
-mpirun -n 2 python examples/seismic/elastic/elastic_example.py -d 1024 1024 1024 --tn 1024 -so 12
-mpirun -n 2 python examples/seismic/tti/tti_example.py -d 1024 1024 1024 --tn 1024 -so 12
-mpirun -n 2 python examples/seismic/viscoelastic/viscoelastic_example.py -d 1024 1024 1024 --tn 1024 -so 12
-
+mpirun -n 2 python examples/seismic/elastic/elastic_example.py -d 768 768 768 --tn 1024 -so 12
+mpirun -n 2 python examples/seismic/tti/tti_example.py -d 768 768 768 --tn 1024 -so 12
+mpirun -n 2 python examples/seismic/viscoelastic/viscoelastic_example.py -d 768 768 768 --tn 1024 -so 12
 
 ```
 
@@ -120,5 +119,6 @@ qsub -I -l walltime=02:30:00 -l select=2:ncpus=8:mem=200gb:mpiprocs=1:ngpus=1:gp
 
 
 ```
+mpirun -n 4 --map-by ppr:4:node --report-bindings
 mpirun -n 4 --map-by ppr:2:node -hostfile $PBS_NODEFILE --report-bindings python examples/seismic/elastic/elastic_example.py -d 1024 1024 1024 --tn 1024 -so 8
 ```
