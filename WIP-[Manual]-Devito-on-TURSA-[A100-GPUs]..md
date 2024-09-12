@@ -36,7 +36,7 @@ python3 -m pip install -e .
 
 ```bash
 # Requesting an interactive job
-salloc --nodes=1 --ntasks-per-node=32 --cpus-per-task=1 --time=01:00:00 --partition=gpu-a100-80 --qos=dev --account=<code>
+salloc --nodes=1 --ntasks-per-node=32 --cpus-per-task=1 --time=01:00:00 --partition=gpu-a100-80 --gres=gpu:2 --qos=dev --account=<code>
 
 module load gcc/9.3.0
 module load nvhpc/23.5-nompi
