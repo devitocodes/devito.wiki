@@ -1,7 +1,6 @@
 DIRAC login page and management [Login to SAFE](https://safe.epcc.ed.ac.uk/dirac/) systems.
 
-You should be able to log in to the service machine itself using:
-ssh [<USERNAME>@tursa.dirac.ed.ac.uk](<USERNAME>@tursa.dirac.ed.ac.uk)
+
 
 [Tursa user guide](https://epcced.github.io/dirac-docs/tursa-user-guide/)
 
@@ -13,8 +12,9 @@ ssh [<USERNAME>@tursa.dirac.ed.ac.uk](<USERNAME>@tursa.dirac.ed.ac.uk)
 ```sh
 # After completing the registration
 # Do `ssh` to your login node (password only, no keys are used)
-ssh -oPubkeyAuthentication=no gb4018@login.hx1.hpc.ic.ac.uk
+ssh <USERNAME>@tursa.dirac.ed.ac.uk
 ```
+
 
 ```bash
 # To quickly see the available versions of any software do not forget that you can do:
