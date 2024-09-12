@@ -6,6 +6,7 @@ DIRAC login page and management [Login to SAFE](https://safe.epcc.ed.ac.uk/dirac
 
 # Manual for running on Tursa
 
+https://epcced.github.io/dirac-docs/tursa-user-guide/scheduler/
 
 # Installing Devito on Tursa
 
