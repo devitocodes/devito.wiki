@@ -44,6 +44,7 @@ module load openmpi/4.1.5-cuda12.3
 module list
 
 
+
 # See the available GPUs
 nvidia-smi --query-gpu=gpu_name --format=csv
 # name
