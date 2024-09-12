@@ -43,27 +43,8 @@ module load nvhpc/23.5-nompi
 module load openmpi/4.1.5-cuda12.3
 module list
 
-
-
-# See the available GPUs
-nvidia-smi --query-gpu=gpu_name --format=csv
-# name
-# NVIDIA A100-SXM4-80GB
-
-module load tools/eb-dev
-module load NVHPC/23.7-CUDA-12.2.0
-# DROP (but check in a new env if we can compile mpi4py with its own mpi)
-# module load OpenMPI/4.1.5-GCC-12.3.0
-module load Python/3.11.5-GCCcore-13.2.0
+export PATH=/home/y07/shared/utils/core/nvhpc/23.5/Linux_x86_64/23.5/comm_libs/mpi/bin:$PATH
 ```
-
-```bash
-export PATH=/gpfs/easybuild/prod/software/NVHPC/23.7-CUDA-12.2.0/Linux_x86_64/23.7/comm_libs/mpi/bin:$PATH
-
-DEVITO_LANGUAGE=openacc DEVITO_LOGGING=DEBUG DEVITO_PLATFORM=nvidiaX DEVITO_COMPILER=nvcc python examples/seismic/acoustic/acoustic_example.py -d 256 256 256 --tn 256
-# ... 0.29 secs, 17.14 Gpts/s
-```
-
 
 # The job file
 
