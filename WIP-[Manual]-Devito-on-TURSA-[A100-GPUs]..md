@@ -36,7 +36,13 @@ python3 -m pip install -e .
 
 ```bash
 # Requesting an interactive job
-qsub -I -l walltime=01:30:00 -l select=1:ncpus=64:mem=200gb:ngpus=1:gpu_type=A100
+salloc --nodes=1 --ntasks-per-node=32 --cpus-per-task=1 --time=01:00:00 --partition=gpu-a100-80 --qos=dev --account=<code>
+
+module load gcc/9.3.0
+module load nvhpc/23.5-nompi
+module load openmpi/4.1.5-cuda12.3
+module list
+
 
 # See the available GPUs
 nvidia-smi --query-gpu=gpu_name --format=csv
@@ -66,19 +72,10 @@ DEVITO_LANGUAGE=openacc DEVITO_LOGGING=DEBUG DEVITO_PLATFORM=nvidiaX DEVITO_COMP
 #PBS -l walltime=00:40:00
 #PBS -l select=1:ncpus=8:mpiprocs=2:mem=200gb:ngpus=2:gpu_type=A100
 
-cd $PBS_O_WORKDIR
-cat $PBS_NODEFILE
-
-module load NVHPC/23.7-CUDA-12.2.0
-module load Python/3.11.5-GCCcore-13.2.0
-export PATH=/gpfs/easybuild/prod/software/NVHPC/23.7-CUDA-12.2.0/Linux_x86_64/23.7/comm_libs/mpi/bin:$PATH
-
-export HPCSDK_HOME=/gpfs/easybuild/prod/software/NVHPC/23.7-CUDA-12.2.0/Linux_x86_64/23.7/
-
-# export PATH=/gpfs/easybuild/prod/software/NVHPC/23.7-CUDA-12.2.0/Linux_x86_64/23.7/comm_libs/hpcx/bin:$PATH
-module load OpenMPI/4.1.4-NVHPC-22.7-CUDA-11.7.0
-
-
+module load gcc/9.3.0
+module load nvhpc/23.5-nompi
+module load openmpi/4.1.5-cuda12.3
+module list
 
 
 cd devito
