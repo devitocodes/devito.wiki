@@ -24,6 +24,12 @@ module avail -t 2>&1 | grep -i nvidia
 ```
 
 ```bash
+# We need to build our own Python in Tursa since the default is 3.6.
+
+# Then add to PATH
+cd Python-3.12.6/
+export PATH=${PWD}:$PATH
+
 # https://icl-rcs-user-guide.readthedocs.io/en/latest/hpc/applications/easybuild/
 # First, load the production tools
 
