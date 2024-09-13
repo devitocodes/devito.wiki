@@ -31,9 +31,42 @@ cd Python-3.12.6/
 export PATH=${PWD}:$PATH
 
 # WIP install mpi4py
+Compiled with: bash-4.4$ which mpicc
+/mnt/lustre/tursafs1/apps/basestack/cuda-12.3/openmpi/4.1.5-cuda12.3-slurm/bin/mpicc
+CXX=$(which nvc++) CC=$(which nvc) python -m pip install --force-reinstall --no-cache-dir mpi4py
+
+#  and
+
+bash-4.4$ module list
+Currently Loaded Modulefiles:
+ 1) /mnt/lustre/tursafs1/home/y07/shared/tursa-modules/setup-env   4) ucx/1.15.0-cuda12.3     
+ 2) gcc/9.3.0                                                      5) openmpi/4.1.5-cuda12.3  
+ 3) nvhpc/23.5-nompi  
+
 MPICC=/mnt/lustre/tursafs1/apps/basestack/cuda-12.3/openmpi/4.1.5-cuda12.3-slurm/bin/mpicc CC=nvc python -m pip install --force-reinstall --no-cache-dir mpi4py
 
 CXX=$(which nvc++) CC=$(which nvc) python -m pip install --force-reinstall --no-cache-dir mpi4py
+```
+
+```bash
+# This is what worked!!!
+we have to rm openmpi and GCC!!!
+
+export PATH=/home/y07/shared/utils/core/nvhpc/23.5/Linux_x86_64/23.5/comm_libs/mpi/bin:$PATH
+
+bash-4.4$ module list
+Currently Loaded Modulefiles:
+ 1) /mnt/lustre/tursafs1/home/y07/shared/tursa-modules/setup-env   2) nvhpc/23.5-nompi  
+
+srun --nodes=1 --ntasks-per-node=2 --cpus-per-task=16 python examples/seismic/acoustic/acoustic_example.py -d 124 124 124 --tn 1024 -so 8
+
+bash-4.4$ mpicxx --version
+
+nvc++ 23.5-0 64-bit target on x86-64 Linux -tp zen2 
+NVIDIA Compilers and Tools
+Copyright (c) 2022, NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+
 ```
 
 ```bash
