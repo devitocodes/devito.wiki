@@ -32,6 +32,8 @@ export PATH=${PWD}:$PATH
 
 # WIP install mpi4py
 MPICC=/mnt/lustre/tursafs1/apps/basestack/cuda-12.3/openmpi/4.1.5-cuda12.3-slurm/bin/mpicc CC=nvc python -m pip install --force-reinstall --no-cache-dir mpi4py
+
+CXX=$(which nvc++) CC=$(which nvc) python -m pip install --force-reinstall --no-cache-dir mpi4py
 ```
 
 ```bash
