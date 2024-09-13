@@ -78,7 +78,9 @@ Copyright (c) 2022, NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
 
 ```bash
 # Requesting an interactive job
-salloc --nodes=1 --ntasks-per-node=32 --cpus-per-task=1 --time=01:00:00 --partition=gpu-a100-80 --gres=gpu:2 --qos=dev --account=<code>
+salloc --nodes=1 --ntasks-per-node=32 --cpus-per-task=1 --time=01:00:00 --partition=gpu-a100-80 --gres=gpu:2 --qos=dev --account=<code> --gpu-freq=1410
+
+salloc --nodes=2 --cpus-per-task=1 --time=01:00:00 --partition=gpu-a100-80 --gres=gpu:4 --qos=dev --account=dp346 --job-name=dev_job --gpu-freq=1410
 
 module load gcc/9.3.0
 module load nvhpc/23.5-nompi
@@ -97,11 +99,14 @@ export PATH=/home/y07/shared/utils/core/nvhpc/23.5/Linux_x86_64/23.5/comm_libs/m
 #PBS -l walltime=00:40:00
 #PBS -l select=1:ncpus=8:mpiprocs=2:mem=200gb:ngpus=2:gpu_type=A100
 
-module load gcc/9.3.0
-module load nvhpc/23.5-nompi
-module load openmpi/4.1.5-cuda12.3
-module list
+cd Python-3.12.6/
+export PATH=${PWD}:$PATH
+cd ../devito/
 
+module load nvhpc/23.5-nompi
+export PATH=/home/y07/shared/utils/core/nvhpc/23.5/Linux_x86_64/23.5/comm_libs/mpi/bin:$PATH
+mpicxx --version
+module list
 
 cd devito
 
@@ -111,6 +116,10 @@ export DEVITO_LOGGING=DEBUG
 export DEVITO_PROFILING=advanced2
 export DEVITO_PLATFORM=nvidiaX
 export DEVITO_COMPILER=nvc
+
+srun --nodes=1 --ntasks-per-node=1 --cpus-per-task=16 --hint=nomultithread --distribution=block:block gpu_launch.sh python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 1024 -so 8
+
+
 
 # mpirun -n 4 --map-by ppr:2:node -hostfile $PBS_NODEFILE --report-bindings python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 1024 -so 12
 mpirun -n 2 python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 1024 -so 8
