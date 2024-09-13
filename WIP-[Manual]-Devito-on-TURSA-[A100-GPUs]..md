@@ -30,14 +30,8 @@ module avail -t 2>&1 | grep -i nvidia
 cd Python-3.12.6/
 export PATH=${PWD}:$PATH
 
-# https://icl-rcs-user-guide.readthedocs.io/en/latest/hpc/applications/easybuild/
-# First, load the production tools
-
-module load tools/prod
-# Load Python, create virtual env and activate it
-module load Python/3.11.3-GCCcore-12.3.0
-# ...create activate and then...
-python3 -m pip install -e .
+# WIP install mpi4py
+MPICC=/mnt/lustre/tursafs1/apps/basestack/cuda-12.3/openmpi/4.1.5-cuda12.3-slurm/bin/mpicc CC=nvc python -m pip install --force-reinstall --no-cache-dir mpi4py
 ```
 
 ```bash
@@ -49,6 +43,7 @@ module load nvhpc/23.5-nompi
 module load openmpi/4.1.5-cuda12.3
 module list
 
+# WIP
 export PATH=/home/y07/shared/utils/core/nvhpc/23.5/Linux_x86_64/23.5/comm_libs/mpi/bin:$PATH
 ```
 
