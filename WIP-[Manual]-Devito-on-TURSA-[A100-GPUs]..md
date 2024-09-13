@@ -29,6 +29,13 @@ module avail -t 2>&1 | grep -i nvidia
 # Then add to PATH
 cd Python-3.12.6/
 export PATH=${PWD}:$PATH
+cd ../devito/
+
+
+module load gcc/9.3.0
+module load nvhpc/23.5-nompi
+module load openmpi/4.1.5-cuda12.3
+module list
 
 # WIP install mpi4py
 Compiled with: bash-4.4$ which mpicc
@@ -43,9 +50,9 @@ Currently Loaded Modulefiles:
  2) gcc/9.3.0                                                      5) openmpi/4.1.5-cuda12.3  
  3) nvhpc/23.5-nompi  
 
-MPICC=/mnt/lustre/tursafs1/apps/basestack/cuda-12.3/openmpi/4.1.5-cuda12.3-slurm/bin/mpicc CC=nvc python -m pip install --force-reinstall --no-cache-dir mpi4py
+# MPICC=/mnt/lustre/tursafs1/apps/basestack/cuda-12.3/openmpi/4.1.5-cuda12.3-slurm/bin/mpicc CC=nvc python -m pip install --force-reinstall --no-cache-dir mpi4py
 
-CXX=$(which nvc++) CC=$(which nvc) python -m pip install --force-reinstall --no-cache-dir mpi4py
+# CXX=$(which nvc++) CC=$(which nvc) python -m pip install --force-reinstall --no-cache-dir mpi4py
 ```
 
 ```bash
