@@ -134,11 +134,10 @@ mpirun -n 2 python examples/seismic/viscoelastic/viscoelastic_example.py -d 768 
 
 ```
 
-
 # Useful to monitor status of the submitted jobs
 ```bash
-watch -n 10 'qstat -T -u $(whoami)'
-watch -n 10 'qstat | grep v1_a100'
+watch -n 10 'squeue --me'
+watch -n 10 'watch -n 10 'squeue | grep gpu-a100''
 watch -n 0.1 'nvidia-smi'
 ```
 
@@ -146,14 +145,12 @@ watch -n 0.1 'nvidia-smi'
 # 1x1
 qsub -I -l walltime=01:30:00 -l select=1:ncpus=8:mem=200gb:mpiprocs=1:ngpus=1:gpu_type=A100
 
-
 # 1x2
 qsub -I -l walltime=01:30:00 -l select=1:ncpus=8:mem=200gb:mpiprocs=2:ngpus=2:gpu_type=A100
 
 # 2x1
 qsub -I -l walltime=02:30:00 -l select=2:ncpus=8:mem=200gb:mpiprocs=1:ngpus=1:gpu_type=A100 -l place=scatter
 ```
-
 
 ```
 mpirun -n 4 --map-by ppr:4:node --report-bindings
