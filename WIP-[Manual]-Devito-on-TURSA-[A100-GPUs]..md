@@ -96,20 +96,38 @@ export PATH=/home/y07/shared/utils/core/nvhpc/23.5/Linux_x86_64/23.5/comm_libs/m
 ```bash
 
 #!/bin/bash
-#PBS -l walltime=00:40:00
-#PBS -l select=1:ncpus=8:mpiprocs=2:mem=200gb:ngpus=2:gpu_type=A100
 
-cd Python-3.12.6/
+# Slurm job options
+#SBATCH --job-name=GPU-1-job
+#SBATCH --time=01:00:00
+#SBATCH --partition=gpu-a100-80
+#SBATCH --qos=standard
+# Replace [budget code] below with your budget code (e.g. t01)
+#SBATCH --account=dp346
+
+# Request right number of full nodes (48 cores by node for A100-80 GPU nodes))
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=48
+#SBATCH --cpus-per-task=1
+#SBATCH --gres=gpu:1
+#SBATCH -o /home/dp346/dp346/dc-bisb2/gpu-jobs/output-1-gpu.%j.out # STDOUT
+
+
+export OMP_NUM_THREADS=16
+export OMP_PLACES=cores
+
+# Add our Python to PATH
+cd /home/dp346/dp346/dc-bisb2/Python-3.12.6/
 export PATH=${PWD}:$PATH
-cd ../devito/
+cd /home/dp346/dp346/dc-bisb2/devito
 
+# Load needed modules: WARNING: You need other modules to BUILD mpi4py
 module load nvhpc/23.5-nompi
 export PATH=/home/y07/shared/utils/core/nvhpc/23.5/Linux_x86_64/23.5/comm_libs/mpi/bin:$PATH
 mpicxx --version
 module list
 
-cd devito
-
+# Devito environment
 export DEVITO_MPI=1
 export DEVITO_LANGUAGE=openacc
 export DEVITO_LOGGING=DEBUG
@@ -117,20 +135,45 @@ export DEVITO_PROFILING=advanced2
 export DEVITO_PLATFORM=nvidiaX
 export DEVITO_COMPILER=nvc
 
-srun --nodes=1 --ntasks-per-node=1 --cpus-per-task=16 --hint=nomultithread --distribution=block:block gpu_launch.sh python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 1024 -so 8
 
+# We have reserved the full nodes, now distribute the processes as
+# required: 4 MPI processes per node, stride of 12 cores between
+# MPI processes
+#
+# Note use of gpu_launch.sh wrapper script for GPU and NIC pinning
+# Note use of gpu_launch.sh wrapper script for GPU and NIC pinning
+srun --nodes=1 --ntasks-per-node=1 --cpus-per-task=48 \
+     --hint=nomultithread --distribution=block:block \
+        gpu_launch.sh python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 1024 -so 8
 
+srun --nodes=1 --ntasks-per-node=1 --cpus-per-task=48 \
+     --hint=nomultithread --distribution=block:block \
+        gpu_launch.sh python examples/seismic/elastic/elastic_example.py -d 768 768 768 --tn 1024 -so 8
 
-# mpirun -n 4 --map-by ppr:2:node -hostfile $PBS_NODEFILE --report-bindings python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 1024 -so 12
-mpirun -n 2 python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 1024 -so 8
-mpirun -n 2 python examples/seismic/elastic/elastic_example.py -d 768 768 768 --tn 1024 -so 8
-mpirun -n 2 python examples/seismic/tti/tti_example.py -d 768 768 768 --tn 1024 -so 8
-mpirun -n 2 python examples/seismic/viscoelastic/viscoelastic_example.py -d 768 768 768 --tn 1024 -so 8
+srun --nodes=1 --ntasks-per-node=1 --cpus-per-task=48 \
+     --hint=nomultithread --distribution=block:block \
+        gpu_launch.sh python examples/seismic/tti/tti_example.py -d 768 768 768 --tn 1024 -so 8
 
-mpirun -n 2 python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 1024 -so 12
-mpirun -n 2 python examples/seismic/elastic/elastic_example.py -d 768 768 768 --tn 1024 -so 12
-mpirun -n 2 python examples/seismic/tti/tti_example.py -d 768 768 768 --tn 1024 -so 12
-mpirun -n 2 python examples/seismic/viscoelastic/viscoelastic_example.py -d 768 768 768 --tn 1024 -so 12
+srun --nodes=1 --ntasks-per-node=4 --cpus-per-task=12 \
+     --hint=nomultithread --distribution=block:block \
+        gpu_launch.sh python examples/seismic/viscoelastic/viscoelastic_example.py -d 768 768 768 --tn 1024 -so 8
+
+srun --nodes=1 --ntasks-per-node=4 --cpus-per-task=12 \
+     --hint=nomultithread --distribution=block:block \
+        gpu_launch.sh python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 1024 -so 12
+
+srun --nodes=1 --ntasks-per-node=4 --cpus-per-task=12 \
+     --hint=nomultithread --distribution=block:block \
+        gpu_launch.sh python examples/seismic/elastic/elastic_example.py -d 768 768 768 --tn 1024 -so 12
+
+srun --nodes=1 --ntasks-per-node=4 --cpus-per-task=12 \
+     --hint=nomultithread --distribution=block:block \
+        gpu_launch.sh python examples/seismic/tti/tti_example.py -d 768 768 768 --tn 1024 -so 12
+
+srun --nodes=1 --ntasks-per-node=4 --cpus-per-task=12 \
+     --hint=nomultithread --distribution=block:block \
+        gpu_launch.sh python examples/seismic/viscoelastic/viscoelastic_example.py -d 768 768 768 --tn 1024 -so 12
+
 
 ```
 
