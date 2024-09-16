@@ -80,7 +80,7 @@ Copyright (c) 2022, NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
 # Requesting an interactive job
 salloc --nodes=1 --ntasks-per-node=32 --cpus-per-task=1 --time=01:00:00 --partition=gpu-a100-80 --gres=gpu:2 --qos=dev --account=<code> --gpu-freq=1410
 
-salloc --nodes=2 --cpus-per-task=1 --time=01:00:00 --partition=gpu-a100-80 --gres=gpu:4 --qos=dev --account=dp346 --job-name=dev_job --gpu-freq=1410
+salloc --nodes=2 --cpus-per-task=1 --time=01:00:00 --partition=gpu-a100-80 --gres=gpu:4 --qos=dev --account=<> --job-name=dev_job --gpu-freq=1410
 
 module load gcc/9.3.0
 module load nvhpc/23.5-nompi
