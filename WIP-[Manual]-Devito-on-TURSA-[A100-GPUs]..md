@@ -31,7 +31,7 @@ cd Python-3.12.6/
 export PATH=${PWD}:$PATH
 cd ../devito/
 
-
+# To build mpi4py
 module load gcc/9.3.0
 module load nvhpc/23.5-nompi
 module load openmpi/4.1.5-cuda12.3
@@ -72,8 +72,6 @@ bash-4.4$ mpicxx --version
 nvc++ 23.5-0 64-bit target on x86-64 Linux -tp zen2 
 NVIDIA Compilers and Tools
 Copyright (c) 2022, NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
-
-
 ```
 
 ```bash
@@ -137,37 +135,48 @@ export DEVITO_COMPILER=nvc
 # MPI processes
 #
 # Note use of gpu_launch.sh wrapper script for GPU and NIC pinning
-srun --nodes=1 --ntasks-per-node=1 --cpus-per-task=36 \
+
+export DEVITO_SAFE_HALO=1
+
+srun --nodes=1 --ntasks-per-node=4 --cpus-per-task=12 \
      --hint=nomultithread --distribution=block:block \
         gpu_launch.sh python examples/seismic/acoustic/acoustic_example.py -d 1158 1158 1158 --tn 1024 -so 8
 
-srun --nodes=1 --ntasks-per-node=1 --cpus-per-task=36 \
+srun --nodes=1 --ntasks-per-node=4 --cpus-per-task=12 \
      --hint=nomultithread --distribution=block:block \
-        gpu_launch.sh python examples/seismic/elastic/elastic_example.py -d 768 768 768 --tn 1024 -so 8
+        gpu_launch.sh python examples/seismic/acoustic/acoustic_example.py -d 1158 1158 1158 --tn 1024 -so 12
 
-srun --nodes=1 --ntasks-per-node=1 --cpus-per-task=48 \
-     --hint=nomultithread --distribution=block:block \
-        gpu_launch.sh python examples/seismic/tti/tti_example.py -d 768 768 768 --tn 1024 -so 8
+
+export DEVITO_SAFE_HALO=2
 
 srun --nodes=1 --ntasks-per-node=4 --cpus-per-task=12 \
      --hint=nomultithread --distribution=block:block \
-        gpu_launch.sh python examples/seismic/viscoelastic/viscoelastic_example.py -d 768 768 768 --tn 1024 -so 8
+        gpu_launch.sh python examples/seismic/elastic/elastic_example.py -d 832 832 832 --tn 1024 -so 8
 
 srun --nodes=1 --ntasks-per-node=4 --cpus-per-task=12 \
      --hint=nomultithread --distribution=block:block \
-        gpu_launch.sh python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 1024 -so 12
+        gpu_launch.sh python examples/seismic/elastic/elastic_example.py -d 832 832 832 --tn 1024 -so 12
+
+
+export DEVITO_SAFE_HALO=1
 
 srun --nodes=1 --ntasks-per-node=4 --cpus-per-task=12 \
      --hint=nomultithread --distribution=block:block \
-        gpu_launch.sh python examples/seismic/elastic/elastic_example.py -d 768 768 768 --tn 1024 -so 12
+        gpu_launch.sh python examples/seismic/tti/tti_example.py -d 896 896 896 --tn 1024 -so 8
 
 srun --nodes=1 --ntasks-per-node=4 --cpus-per-task=12 \
      --hint=nomultithread --distribution=block:block \
-        gpu_launch.sh python examples/seismic/tti/tti_example.py -d 768 768 768 --tn 1024 -so 12
+        gpu_launch.sh python examples/seismic/tti/tti_example.py -d 896 896 896 --tn 1024 -so 12
+
+export DEVITO_SAFE_HALO=2
 
 srun --nodes=1 --ntasks-per-node=4 --cpus-per-task=12 \
      --hint=nomultithread --distribution=block:block \
-        gpu_launch.sh python examples/seismic/viscoelastic/viscoelastic_example.py -d 768 768 768 --tn 1024 -so 12
+        gpu_launch.sh python examples/seismic/viscoelastic/viscoelastic_example.py -d 704 704 704 --tn 1024 -so 8
+
+srun --nodes=1 --ntasks-per-node=4 --cpus-per-task=12 \
+     --hint=nomultithread --distribution=block:block \
+        gpu_launch.sh python examples/seismic/viscoelastic/viscoelastic_example.py -d 704 704 704 --tn 1024 -so 12
 
 
 ```
@@ -177,20 +186,4 @@ srun --nodes=1 --ntasks-per-node=4 --cpus-per-task=12 \
 watch -n 10 'squeue --me'
 watch -n 10 'watch -n 10 'squeue | grep gpu-a100''
 watch -n 0.1 'nvidia-smi'
-```
-
-```
-# 1x1
-qsub -I -l walltime=01:30:00 -l select=1:ncpus=8:mem=200gb:mpiprocs=1:ngpus=1:gpu_type=A100
-
-# 1x2
-qsub -I -l walltime=01:30:00 -l select=1:ncpus=8:mem=200gb:mpiprocs=2:ngpus=2:gpu_type=A100
-
-# 2x1
-qsub -I -l walltime=02:30:00 -l select=2:ncpus=8:mem=200gb:mpiprocs=1:ngpus=1:gpu_type=A100 -l place=scatter
-```
-
-```
-mpirun -n 4 --map-by ppr:4:node --report-bindings
-mpirun -n 4 --map-by ppr:2:node -hostfile $PBS_NODEFILE --report-bindings python examples/seismic/elastic/elastic_example.py -d 1024 1024 1024 --tn 1024 -so 8
 ```
