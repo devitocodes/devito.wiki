@@ -112,10 +112,6 @@ export PATH=/home/y07/shared/utils/core/nvhpc/23.5/Linux_x86_64/23.5/comm_libs/m
 #SBATCH --gres=gpu:1
 #SBATCH -o /home/dp346/dp346/dc-bisb2/gpu-jobs/output-1-gpu.%j.out # STDOUT
 
-
-export OMP_NUM_THREADS=16
-export OMP_PLACES=cores
-
 # Add our Python to PATH
 cd /home/dp346/dp346/dc-bisb2/Python-3.12.6/
 export PATH=${PWD}:$PATH
@@ -141,12 +137,11 @@ export DEVITO_COMPILER=nvc
 # MPI processes
 #
 # Note use of gpu_launch.sh wrapper script for GPU and NIC pinning
-# Note use of gpu_launch.sh wrapper script for GPU and NIC pinning
-srun --nodes=1 --ntasks-per-node=1 --cpus-per-task=48 \
+srun --nodes=1 --ntasks-per-node=1 --cpus-per-task=36 \
      --hint=nomultithread --distribution=block:block \
-        gpu_launch.sh python examples/seismic/acoustic/acoustic_example.py -d 1024 1024 1024 --tn 1024 -so 8
+        gpu_launch.sh python examples/seismic/acoustic/acoustic_example.py -d 1158 1158 1158 --tn 1024 -so 8
 
-srun --nodes=1 --ntasks-per-node=1 --cpus-per-task=48 \
+srun --nodes=1 --ntasks-per-node=1 --cpus-per-task=36 \
      --hint=nomultithread --distribution=block:block \
         gpu_launch.sh python examples/seismic/elastic/elastic_example.py -d 768 768 768 --tn 1024 -so 8
 
