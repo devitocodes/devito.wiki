@@ -204,3 +204,9 @@ srun --nodes=1 --ntasks-per-node=2 --cpus-per-task=8 --hint=nomultithread --dist
 
 
 ```
+
+
+Notes:
+```bash
+TURSA BUG: When setting the GPU frequency you will see an error in the output from the job that says control disabled. This is an incorrect message due to an issue with how Slurm sets the GPU frequency and can be safely ignored.
+```
