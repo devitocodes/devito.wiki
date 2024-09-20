@@ -139,7 +139,7 @@ export DEVITO_COMPILER=nvc
 #
 =======================
 This seems to cause trouble at least for openacc
-# Note use of gpu_launch.sh wrapper script for GPU and NIC pinning (???)
+# [Should be ok] Note use of gpu_launch.sh wrapper script for GPU and NIC pinning (???)
 ==================== ???
 export DEVITO_SAFE_HALO=1
 
