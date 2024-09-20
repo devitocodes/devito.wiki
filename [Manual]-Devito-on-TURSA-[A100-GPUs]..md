@@ -121,6 +121,9 @@ export PATH=/home/y07/shared/utils/core/nvhpc/23.5/Linux_x86_64/23.5/comm_libs/m
 mpicxx --version
 module list
 
+# Use a custom TMPDIR
+export TMPDIR=/home/dp346/dp346/dc-bisb2/devito_temp
+
 # Devito environment
 export DEVITO_MPI=1
 export DEVITO_LANGUAGE=openacc
