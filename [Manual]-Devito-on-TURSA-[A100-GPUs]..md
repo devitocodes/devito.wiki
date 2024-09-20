@@ -187,3 +187,15 @@ watch -n 10 'squeue --me'
 watch -n 10 'watch -n 10 'squeue | grep gpu-a100''
 watch -n 0.1 'nvidia-smi'
 ```
+
+# Using Nsight Compute on Tursa
+```bash
+ncu --version
+# NVIDIA (R) Nsight Compute Command Line Profiler
+# Copyright (c) 2018-2023 NVIDIA Corporation
+# Version 2023.1.1.0 (build 32678585) (public-release)
+
+srun --nodes=1 --ntasks-per-node=2 --cpus-per-task=8 --hint=nomultithread --distribution=block:block gpu_launch.sh \ ncu --section "SpeedOfLight" python examples/seismic/acoustic/acoustic_example.py -d 280 158 158 --tn 4 -so 8
+
+
+```
