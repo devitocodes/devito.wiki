@@ -137,8 +137,10 @@ export DEVITO_COMPILER=nvc
 # required: 4 MPI processes per node, stride of 12 cores between
 # MPI processes
 #
-# Note use of gpu_launch.sh wrapper script for GPU and NIC pinning
-
+=======================
+This seems to cause trouble at least for openacc
+# Note use of gpu_launch.sh wrapper script for GPU and NIC pinning (???)
+==================== ???
 export DEVITO_SAFE_HALO=1
 
 srun --nodes=1 --ntasks-per-node=4 --cpus-per-task=12 \
