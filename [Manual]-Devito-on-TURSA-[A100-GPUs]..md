@@ -25,6 +25,7 @@ module avail -t 2>&1 | grep -i nvidia
 
 ```bash
 # We need to build our own Python in Tursa since the default is 3.6.
+# Assuming Python is built
 
 # Then add to PATH
 cd Python-3.12.6/
@@ -211,4 +212,29 @@ Notes:
 TURSA BUG: When setting the GPU frequency you will see an error in the output from the job that says control disabled. This is an incorrect message due to an issue with how Slurm sets the GPU frequency and can be safely ignored.
 
 NOTE: The Slurm definition of a "socket" does not usually correspond to a physical CPU socket. On Tursa GPU nodes it corresponds to half the cores on a socket as the GPU nodes are configured with NPS2.
+```
+
+
+Monitoring with nvidia-smi:
+```bash
+# Login to other terminals and
+# ssh to some of the acquired compute nodes
+# Use the password: [https://epcced.github.io/safe-docs/safe-for-users/#how-can-i-pick-up-my-password-for-the-service-machine]
+# (Pick up, if # you do not know it)
+# then just run 
+
+nvidia-smi
+
+# In addition to simply sshing into the compute node your job is running on in a different terminal and running nvidia-smi directly to
+# monitor, we have one other suggestion for monitoring interactively within the same job where you are running your application (this may # come in useful if ssh access to compute nodes ever stops working):
+
+salloc --nodes=1 --ntasks-per-node=4 --cpus-per-task=8 --partition=gpu --qos=standard --time=1:00:00 --gres=gpu:4
+
+# (Note I have left out --account, you'll need to include this)
+# Then once the job has started, after loading your modules, launch your application in the background:
+srun --nodes=1 --ntasks-per-node=4 --cpus-per-task=8 --hint=nomultithread --distribution=block:block gpu_launch.sh python examples/seismic/acoustic/acoustic_example.py -d 1158 1158 1158 --tn 1024 -so 8 &
+
+# Then nvidia-smi can be run (once or however any times after) with:
+srun --oversubscribe --overlap --nodes=1 --ntasks-per-node=1 --cpus-per-task=1 nvidia-smi
+
 ```
