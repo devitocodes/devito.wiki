@@ -1,4 +1,4 @@
-Isambard 2 shutdown by end of June
+Isambard 2 is now retired
 
 ### Connect to Isambard login node (https://gw4-isambard.github.io/docs/user-guide/jobs.html)
 `ssh username@isambard.gw4.ac.uk` 
