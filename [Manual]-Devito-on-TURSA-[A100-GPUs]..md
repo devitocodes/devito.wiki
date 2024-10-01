@@ -203,7 +203,10 @@ ncu --version
 
 srun --nodes=1 --ntasks-per-node=2 --cpus-per-task=8 --hint=nomultithread --distribution=block:block gpu_launch.sh \ ncu --section "SpeedOfLight" python examples/seismic/acoustic/acoustic_example.py -d 280 158 158 --tn 4 -so 8
 
+# Roofline
+srun --nodes=1 --ntasks-per-node=1 --cpus-per-task=12      --hint=nomultithread --distribution=block:block         gpu_launch.sh \ ncu --set roofline -k regex:"ForwardTTI" -o tti_roofline_2 python examples/seismic/tti/tti_example.py -d 512 512 512 --tn 10 -so 8
 
+srun --nodes=1 --ntasks-per-node=1 --cpus-per-task=12      --hint=nomultithread --distribution=block:block         gpu_launch.sh \ ncu --set roofline python examples/seismic/acoustic/acoustic_example.py -d 158 118 158 --tn 10 -so 8
 ```
 
 
