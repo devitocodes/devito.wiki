@@ -211,6 +211,12 @@ srun --nodes=1 --ntasks-per-node=2 --cpus-per-task=8 --hint=nomultithread --dist
 srun --nodes=1 --ntasks-per-node=1 --cpus-per-task=12      --hint=nomultithread --distribution=block:block         gpu_launch.sh \ ncu --set roofline -k regex:"ForwardTTI" -o tti_roofline_2 python examples/seismic/tti/tti_example.py -d 512 512 512 --tn 10 -so 8
 
 srun --nodes=1 --ntasks-per-node=1 --cpus-per-task=12      --hint=nomultithread --distribution=block:block         gpu_launch.sh \ ncu --set roofline python examples/seismic/acoustic/acoustic_example.py -d 158 118 158 --tn 10 -so 8
+
+DEVITO_MPI=0 srun --nodes=1 --ntasks-per-node=1 --cpus-per-task=32 --hint=nomultithread --distribution=block:block  gpu_launch.sh \ ncu --set roofline -f -k regex:"ForwardTTI" -o tti_full_roofline_2_32_4_8_c -c 6 python examples/seismic/tti/tti_example.py -d 832 832 832 --tn 50 -so 8
+
+# Notes
+--replay-mode application does not really affect
+
 ```
 
 
