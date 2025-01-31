@@ -18,4 +18,11 @@ python examples/seismic/elastic/elastic_example.py -d 300 300 300 --tn 512 -so 4
 python examples/seismic/elastic/elastic_example.py -d 300 300 300 --tn 512 -so 8 -a aggressive
 python examples/seismic/elastic/elastic_example.py -d 300 300 300 --tn 512 -so 12 -a aggressive
 
+
+
+
+python examples/seismic/viscoelastic/viscoelastic_example.py -d 240 240 240 --tn 512 -so 4 -a aggressive
+python examples/seismic/viscoelastic/viscoelastic_example.py -d 240 240 240 --tn 512 -so 8 -a aggressive
+python examples/seismic/viscoelastic/viscoelastic_example.py -d 240 240 240 --tn 512 -so 12 -a aggressive
+
 ```
