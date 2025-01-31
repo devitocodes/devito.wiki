@@ -4,23 +4,25 @@ Single-node:
 
 ```bash
 export OMP_NUM_THREADS=4
-export DEVITO_ARCH=arm
+export DEVITO_ARCH=gcc
 export DEVITO_LANGUAGE=openmp
 export DEVITO_LOGGING=DEBUG
 
 
 # Biggest benchmarks possible:
+export DEVITO_SAFE_HALO=1
 python examples/seismic/acoustic/acoustic_example.py -d 540 540 540 --tn 128 -so 4 -a aggressive
 python examples/seismic/acoustic/acoustic_example.py -d 540 540 540 --tn 128 -so 8 -a aggressive
 python examples/seismic/acoustic/acoustic_example.py -d 540 540 540 --tn 128 -so 12 -a aggressive
 
+export DEVITO_SAFE_HALO=2
 python examples/seismic/elastic/elastic_example.py -d 300 300 300 --tn 512 -so 4 -a aggressive
 python examples/seismic/elastic/elastic_example.py -d 300 300 300 --tn 512 -so 8 -a aggressive
 python examples/seismic/elastic/elastic_example.py -d 300 300 300 --tn 512 -so 12 -a aggressive
 
 
 
-
+export DEVITO_SAFE_HALO=2
 python examples/seismic/viscoelastic/viscoelastic_example.py -d 240 240 240 --tn 512 -so 4 -a aggressive
 python examples/seismic/viscoelastic/viscoelastic_example.py -d 240 240 240 --tn 512 -so 8 -a aggressive
 python examples/seismic/viscoelastic/viscoelastic_example.py -d 240 240 240 --tn 512 -so 12 -a aggressive
