@@ -16,15 +16,18 @@ python examples/seismic/acoustic/acoustic_example.py -d 540 540 540 --tn 128 -so
 python examples/seismic/acoustic/acoustic_example.py -d 540 540 540 --tn 128 -so 12 -a aggressive
 
 export DEVITO_SAFE_HALO=2
-python examples/seismic/elastic/elastic_example.py -d 300 300 300 --tn 512 -so 4 -a aggressive
-python examples/seismic/elastic/elastic_example.py -d 300 300 300 --tn 512 -so 8 -a aggressive
-python examples/seismic/elastic/elastic_example.py -d 300 300 300 --tn 512 -so 12 -a aggressive
+python examples/seismic/elastic/elastic_example.py -d 300 300 300 --tn 128 -so 4 -a aggressive
+python examples/seismic/elastic/elastic_example.py -d 300 300 300 --tn 128 -so 8 -a aggressive
+python examples/seismic/elastic/elastic_example.py -d 300 300 300 --tn 128 -so 12 -a aggressive
 
-
+export DEVITO_SAFE_HALO=1
+python examples/seismic/tti/tti_example.py -d 340 340 340 --tn 128 -so 4 -a aggressive
+python examples/seismic/tti/tti_example.py -d 340 340 340 --tn 128 -so 8 -a aggressive
+python examples/seismic/tti/tti_example.py -d 340 340 340 --tn 128 -so 12 -a aggressive
 
 export DEVITO_SAFE_HALO=2
-python examples/seismic/viscoelastic/viscoelastic_example.py -d 240 240 240 --tn 512 -so 4 -a aggressive
-python examples/seismic/viscoelastic/viscoelastic_example.py -d 240 240 240 --tn 512 -so 8 -a aggressive
-python examples/seismic/viscoelastic/viscoelastic_example.py -d 240 240 240 --tn 512 -so 12 -a aggressive
+python examples/seismic/viscoelastic/viscoelastic_example.py -d 240 240 240 --tn 128 -so 4 -a aggressive
+python examples/seismic/viscoelastic/viscoelastic_example.py -d 240 240 240 --tn 128 -so 8 -a aggressive
+python examples/seismic/viscoelastic/viscoelastic_example.py -d 240 240 240 --tn 128 -so 12 -a aggressive
 
 ```
