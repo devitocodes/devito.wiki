@@ -1,4 +1,15 @@
 Playing on RPi4  Cortex-A72, 8 GB of memory
+Playing on RPi5  Cortex-A76, 8 GB of memory
+
+```bash
+export DEVITO_JIT_BACKDOOR=0
+export DEVITO_LANGUGE=openmp
+export DEVITO_LOGGING=DEBUG
+export DEVITO_ARCH=arm
+export DEVITO_PLATFORM=cortexa76
+export DEVITO_COMPILER=arm
+python examples/seismic/acoustic/acoustic_example.py 
+```
 
 Ask for an interactive job:
 
