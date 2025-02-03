@@ -1,12 +1,20 @@
 Playing on RPi4  Cortex-A72, 8 GB of memory
 
-Single-node:
+Ask for an interactive job:
+
+```bash
+sbatch --nodes=1 --ntasks=1 --cpus-per-task=4 --time=00:01:00 --wrap="srun --pty bash"
+
+```
+
+Benchmarks:
 
 ```bash
 export OMP_NUM_THREADS=4
 export DEVITO_ARCH=gcc
 export DEVITO_LANGUAGE=openmp
 export DEVITO_LOGGING=DEBUG
+export DEVITO_MPI=1
 
 
 # Biggest benchmarks possible:
