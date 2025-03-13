@@ -1,5 +1,4 @@
-### This document aims to help as a guide for profiling the hotspots in the Devito compilation pipeline.
-### For reference, we aim to use the TTI example.
+### This document aims to help as a guide for profiling the hotspots in the Devito compilation pipeline. For reference, we aim to use the TTI example.
 
 To find the right hotspots, ideally, you should drop the C-land execution time of operators to nearly zero.
 We want to drop to zero the percentage of op.apply()
@@ -24,3 +23,7 @@ gprof2dot -f pstats -n 10 profile_results.prof -o profile_results.dot
 
 
 ```
+
+Useful links:
+
+https://github.com/jrfonseca/gprof2dot/blob/main/README.md#usage
