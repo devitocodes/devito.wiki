@@ -18,6 +18,9 @@ dot -Tpdf profile_results.dot -o profile_results.pdf
 
 gprof2dot -f pstats -n 0.5 profile_results.prof -o profile_results.dot
 # Usually 5%, 7%, or 8% work well enough.
+gprof2dot -f pstats -n 5 profile_results.prof -o profile_results.dot
+gprof2dot -f pstats -n 7.5 profile_results.prof -o profile_results.dot
+gprof2dot -f pstats -n 10 profile_results.prof -o profile_results.dot
 
 
 ```
