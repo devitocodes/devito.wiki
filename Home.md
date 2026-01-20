@@ -7,7 +7,6 @@ You can use the "Find page" bar on the right to find what you are interested in.
 Categories
 * [FAQ](https://github.com/devitocodes/devito/blob/master/FAQ.md)
 * [Known installation issues](https://github.com/devitocodes/devito/wiki/Installation-Issues)
-* [Tags for commit messages and PR titles](https://github.com/devitocodes/devito/wiki/Tags-for-commit-messages-and-PR-titles)
 * Azure
   * [Devito JupyterHub server for training](https://github.com/devitocodes/devito/wiki/How-to-setup-a-JupyterHub-server-on-Azure-for-using-Devito-in-a-classroom-environment)
   * [Serverless Setup using Dockers, CLI, and Batch Shipyard](https://github.com/slimgroup/Azure2019)
